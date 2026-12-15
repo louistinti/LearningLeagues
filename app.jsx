@@ -63,7 +63,7 @@ function App() {
     <>
       <Nav activeKey={data.meta.activeKey} />
       <TocSidebar items={tocItems} />
-      <Breadcrumb current={data.meta.breadcrumb} />
+      <PageBreadcrumb items={[{ label: "Roles" }, { label: data.meta.breadcrumb }]} />
       <Hero
         eyebrow={data.meta.eyebrow}
         title={data.meta.title}

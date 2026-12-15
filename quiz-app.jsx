@@ -14,18 +14,6 @@ function qzSave(patch) {
 const QZ_LETTERS = ["A", "B", "C", "D"];
 const QZ_TOTAL = QUIZ_QUESTIONS.length;
 
-function QuizBreadcrumb() {
-  return (
-    <div className="shell">
-      <div className="breadcrumb">
-        <a href="index.html">Home</a>
-        <span className="sep">›</span>
-        <span className="current">Role quiz</span>
-      </div>
-    </div>
-  );
-}
-
 function QzIntro({ onStart }) {
   return (
     <div className="qz-intro">
@@ -47,9 +35,7 @@ function QzIntro({ onStart }) {
       </div>
       <LL.Button onClick={onStart}>
         <span>Start the quiz</span>
-        <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" strokeWidth="1.4" strokeLinecap="square">
-          <path d="M3 8h10M8 3l5 5-5 5" />
-        </svg>
+        <LL.Icon name="arrow-right" />
       </LL.Button>
       <div className="qz-intro-roles" aria-hidden="true">
         <span className="qz-intro-roles-label">Top · Jungle · Mid · ADC · Support</span>
@@ -107,7 +93,8 @@ function QzOptionRows({ question, picked, onPick }) {
 function QzKbdHint() {
   return (
     <p className="qz-kbd-hint">
-      Keyboard: <b>A</b><b>B</b><b>C</b><b>D</b> to answer · <b>⌫</b> to go back
+      Keyboard: {QZ_LETTERS.map((l) => <React.Fragment key={l}><LL.Kbd keys={[l]} /> </React.Fragment>)}
+      to answer · <LL.Kbd keys={["Backspace"]} /> to go back
     </p>
   );
 }
@@ -133,31 +120,28 @@ function QzResult({ answers, onRetake }) {
     <div className="qz-result">
       <div className="label-slot"><LL.Eyebrow tone="accent">VERDICT · {QZ_TOTAL}/{QZ_TOTAL} ANSWERED</LL.Eyebrow></div>
       <h1 className="qz-result-title">You&rsquo;re <em>{first.role.article}.</em></h1>
-      <blockquote className="qz-result-blurb">{first.role.blurb}</blockquote>
+      <div className="qz-result-blurb-slot">
+        <LL.PullQuote>{first.role.blurb}</LL.PullQuote>
+      </div>
 
-      <ol className="qz-ranking">
-        {ranking.map((r, i) => (
-          <li key={r.role.key} className={"qz-rank-row" + (i === 0 ? " is-first" : "")}>
-            <span className="qz-rank-pos">{String(i + 1).padStart(2, "0")}</span>
-            <img className="qz-rank-icon" src={r.role.icon} alt="" />
-            <span className="qz-rank-name">{r.role.name}</span>
-            <span className="qz-rank-bar-wrap">
-              <span
-                className="qz-rank-bar"
-                style={{ width: `${(r.score / max) * 100}%`, animationDelay: `${i * 90}ms` }}
-              ></span>
-            </span>
-            <span className="qz-rank-score">{r.score} PTS</span>
-          </li>
-        ))}
-      </ol>
+      <div className="qz-ranking-slot">
+        <LL.RankedList
+          label="Your roles, best match first"
+          max={max}
+          items={ranking.map((r, i) => ({
+            id: r.role.key,
+            label: r.role.name,
+            value: r.score,
+            valueText: `${r.score} pts`,
+            icon: <img className={"qz-rank-icon" + (i > 0 ? " is-dim" : "")} src={r.role.icon} alt="" />,
+          }))}
+        />
+      </div>
 
       <div className="qz-result-ctas">
         <LL.Button href={first.role.href}>
           <span>Read the {first.role.name} guide</span>
-          <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" strokeWidth="1.4" strokeLinecap="square">
-            <path d="M3 8h10M8 3l5 5-5 5" />
-          </svg>
+          <LL.Icon name="arrow-right" />
         </LL.Button>
         <LL.Button variant="secondary" onClick={onRetake}>Retake the quiz</LL.Button>
       </div>
@@ -217,6 +201,8 @@ function QuizApp() {
       if (e.metaKey || e.ctrlKey || e.altKey) return;
       const tag = (e.target.tagName || "").toLowerCase();
       if (tag === "input" || tag === "textarea") return;
+      // The header menus and the links use Enter and the letters themselves.
+      if (e.target.closest(".nav, a")) return;
       if (screen === "intro" && e.key === "Enter") { start(); return; }
       if (screen !== "q") return;
       const k = e.key.toLowerCase();
@@ -236,7 +222,7 @@ function QuizApp() {
     <>
       <Nav activeKey="quiz" />
       <div className="qz-main" data-screen-label={screen === "q" ? `Question ${index + 1}` : screen === "result" ? "Result" : "Quiz intro"}>
-        <QuizBreadcrumb />
+        <PageBreadcrumb items={[{ label: "Role quiz" }]} />
         <div className="shell qz-stage">
           <div key={screenKey} className={"qz-screen" + (leaving ? " is-leaving" : "")}>
             {screen === "intro" && <QzIntro onStart={start} />}

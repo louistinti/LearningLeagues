@@ -142,32 +142,17 @@ h1, h2, h3 { font-family: 'EB Garamond', 'Iowan Old Style', Georgia, serif; font
    Eyebrow goes BEFORE the h2/h3 (library rule). */
 .label-slot { display: block; line-height: 0; }
 
-/* ── Gloss: inline term annotations (LoL jargon first-mention) ─────────
-   Use <Gloss term="CS"/> in JSX. Renders an <abbr> with a native tooltip.
-   Visual: subtle dotted underline that lifts on hover so it doesn't fight
-   the body type. Mobile shows the tooltip on tap via title attribute. */
-.gloss {
-  text-decoration: underline dotted;
-  text-decoration-color: color-mix(in oklab, var(--fg-mute) 70%, transparent);
-  text-underline-offset: 3px;
-  text-decoration-thickness: 1px;
-  cursor: help;
-  font-style: inherit;
-  transition: text-decoration-color .15s ease;
-}
-.gloss:hover,
-.gloss:focus {
-  text-decoration-color: var(--accent);
-  color: var(--fg);
-}
-
 /* ── Layout ─────────────────────────────────────────────────────────────── */
 
 .shell { max-width: 1200px; margin: 0 auto; padding: 0 calc(var(--s) * 3); }
 @media (max-width: 768px) { .shell { padding: 0 calc(var(--s) * 2); } }
 
-.section { padding-block: var(--section-y); border-top: 1px solid var(--rule); position: relative; }
-.section--flush { border-top: 0; padding-top: calc(var(--section-y) * 0.6); }
+/* scroll-margin-top: a link to a section (menu, contents list, shared #s03
+   address) lands below the sticky header. */
+.section {
+  padding-block: var(--section-y); border-top: 1px solid var(--rule); position: relative;
+  scroll-margin-top: calc(var(--nav-h) + var(--s) * 2);
+}
 
 /* Slot around LL.SectionHead: layout only (distance to the section body). */
 .section-head-slot { margin-bottom: calc(var(--s) * 7); }
@@ -210,101 +195,16 @@ h1, h2, h3 { font-family: 'EB Garamond', 'Iowan Old Style', Georgia, serif; font
   content: ""; position: absolute; left: 14px; right: 14px; bottom: 2px;
   height: 1px; background: currentColor;
 }
-.nav-cta {
-  padding: 8px 16px; font-size: 13px; letter-spacing: 0.02em;
-  border: 1px solid var(--accent); color: var(--accent);
-  border-radius: 2px; background: transparent;
-  cursor: pointer; transition: background .15s;
-}
-.nav-cta:hover { background: var(--gold-soft); }
 /* The header quiz CTA is the library Button since 2026-08-30. .nav-cta-wrap
    is its product layout hook (alignment here, hiding on mobile). The filled
    you-are-here state returned 2026-09-16 as the library's current prop. */
 .nav-cta-wrap { display: inline-flex; }
 .nav-right { display: flex; align-items: center; gap: 12px; }
 
-/* Roles dropdown: replaces the static "Roles" nav link */
-.nav-roles { position: relative; display: inline-flex; }
-.nav-roles-btn {
-  display: inline-flex; align-items: center; gap: 8px;
-  background: transparent; border: 0; cursor: pointer;
-  font: inherit;
-  font-size: 13.5px;       /* match .nav-link instead of inheriting body's 15px */
-}
-.nav-roles-caret {
-  width: 0.62em; height: 0.5em;       /* sized below cap-height so it doesn't push line-height */
-  flex-shrink: 0;
-  opacity: 0.95;
-  transform: rotate(180deg);          /* user's SVG points up; rotate so the tip always points down */
-}
-.nav-roles-menu {
-  position: absolute; top: calc(100% + 6px); left: 0;
-  min-width: 160px;
-  background: var(--surface);
-  border: 1px solid var(--border);
-  box-shadow: var(--shadow-lg);
-  list-style: none; margin: 0; padding: 4px;
-  z-index: var(--z-menu);
-}
-.nav-roles-item {
-  display: block;
-  padding: 8px 12px;
-  font-size: 13px;
-  color: var(--fg-dim);
-  transition: color .15s, background .15s;
-}
-.nav-roles-item:hover { color: var(--accent); background: var(--surface-2); }
+/* The Roles list and the language choice are LL.Menu (lib): nothing to place. */
 
-.lang-wrap { position: relative; }
-.lang-btn {
-  display: inline-flex; align-items: center; gap: 6px;
-  /* Same vertical formula as the library Button beside it (12px block
-     padding, natural line height) so the two stay height-matched. */
-  padding: 12px 14px;
-  line-height: normal;
-  background: transparent;
-  border: 1px solid var(--border);
-  color: var(--fg-dim);
-  border-radius: 2px;
-  cursor: pointer;
-  transition: color .15s, border-color .15s, background .15s;
-}
-.lang-btn:hover { color: var(--fg); border-color: var(--accent); }
-.lang-btn[aria-expanded="true"] { color: var(--accent); border-color: var(--accent); }
-.lang-code { font-size: 12px; letter-spacing: 0.06em; }
-.lang-chev { opacity: .6; }
-.lang-menu {
-  position: absolute; right: 0; top: calc(100% + 6px);
-  min-width: 160px;
-  background: var(--surface);
-  border: 1px solid var(--border);
-  box-shadow: var(--shadow-lg);
-  list-style: none; margin: 0; padding: 4px;
-  z-index: var(--z-menu);
-}
-.lang-item {
-  display: flex; align-items: baseline; gap: 8px;
-  padding: 7px 10px;
-  font-size: 13px;
-  color: var(--fg-dim);
-  cursor: pointer;
-  transition: background .12s, color .12s;
-}
-.lang-item:hover { background: var(--surface-2); color: var(--fg); }
-.lang-item .mono { font-size: 10.5px; letter-spacing: 0.12em; color: var(--fg-mute); min-width: 22px; }
-.lang-item.is-active { color: var(--accent); }
-.lang-item.is-active .mono { color: var(--accent); }
-.lang-name { font-family: 'EB Garamond', serif; font-size: 15px; }
 /* ── Mobile nav (hamburger) ─────────────────────────────────────────────── */
 .nav-burger { display: none; }
-.nav-burger-icon { position: relative; display: block; width: 18px; height: 12px; }
-.nav-burger-icon i { position: absolute; left: 0; width: 100%; height: 1.5px; background: currentColor; border-radius: 1px; transition: transform .2s, opacity .2s; }
-.nav-burger-icon i:nth-child(1) { top: 0; }
-.nav-burger-icon i:nth-child(2) { top: 5px; }
-.nav-burger-icon i:nth-child(3) { top: 10px; }
-.nav-burger-icon.is-open i:nth-child(1) { transform: translateY(5px) rotate(45deg); }
-.nav-burger-icon.is-open i:nth-child(2) { opacity: 0; }
-.nav-burger-icon.is-open i:nth-child(3) { transform: translateY(-5px) rotate(-45deg); }
 
 .nav-mobile-scrim {
   position: fixed; inset: var(--nav-h) 0 0 0; z-index: var(--z-menu);
@@ -330,28 +230,13 @@ h1, h2, h3 { font-family: 'EB Garamond', 'Iowan Old Style', Georgia, serif; font
 
 @media (max-width: 900px) {
   .nav-links { display: none; }
-  .nav-cta,
   .nav-cta-wrap { display: none; }    /* primary nav lives in the burger menu */
-  .nav-burger {
-    display: inline-flex; align-items: center; justify-content: center;
-    width: 44px; height: 44px;
-    background: transparent; border: 1px solid var(--border); border-radius: 2px;
-    color: var(--fg-dim); cursor: pointer; transition: color .15s, border-color .15s;
-  }
-  .nav-burger:hover { color: var(--accent); border-color: var(--accent); }
+  .nav-burger { display: inline-flex; }
 }
 
 /* ── Breadcrumb ─────────────────────────────────────────────────────────── */
-.breadcrumb {
-  padding: calc(var(--s) * 3) 0 0;
-  font-size: 12px;
-  color: var(--fg-mute);
-  font-family: 'JetBrains Mono', monospace;
-  letter-spacing: 0.02em;
-}
-.breadcrumb .sep { margin: 0 10px; opacity: .5; }
-.breadcrumb a:hover { color: var(--fg-dim); }
-.breadcrumb .current { color: var(--fg); }
+/* Slot around LL.Breadcrumb: layout only (distance to the header). */
+.breadcrumb-slot { padding-top: calc(var(--s) * 2.5); }
 
 /* ── Hero ───────────────────────────────────────────────────────────────── */
 .hero {
@@ -377,16 +262,6 @@ h1, h2, h3 { font-family: 'EB Garamond', 'Iowan Old Style', Georgia, serif; font
   margin-bottom: calc(var(--s) * 4);
 }
 .hero h1 em { font-style: italic; color: var(--accent); }
-.hero-pullquote {
-  border-left: 2px solid var(--accent);
-  padding: 8px 0 8px 20px;
-  font-family: 'EB Garamond', serif;
-  font-size: 22px; font-style: italic; line-height: 1.35;
-  color: var(--fg);
-  margin-bottom: calc(var(--s) * 4);
-  margin-left: 10px;
-  max-width: 56ch;
-}
 .hero-intro {
   color: var(--fg-dim);
   max-width: 58ch;
@@ -685,43 +560,6 @@ h1, h2, h3 { font-family: 'EB Garamond', 'Iowan Old Style', Georgia, serif; font
 @media (max-width: 768px) {
   .skills-grid { grid-template-columns: 1fr; }
 }
-.skill {
-  padding: calc(var(--s) * 4);
-  border: 1px solid var(--border);
-  display: flex; flex-direction: column; gap: calc(var(--s) * 2);
-  background: var(--surface);
-  transition: background .2s, border-color .2s;
-  position: relative;
-}
-.skill::before {
-  content: "";
-  position: absolute;
-  top: -1px; left: -1px;
-  width: 22px; height: 22px;
-  border-top: 1px solid var(--accent);
-  border-left: 1px solid var(--accent);
-}
-.skill:hover { background: var(--surface-2); border-color: var(--accent); }
-.skill-num {
-  font-family: 'JetBrains Mono', monospace;
-  font-size: 11px;
-  color: var(--accent);
-  letter-spacing: 0.06em;
-}
-.skill-title { font-size: 22px; line-height: 1.15; margin: 0 0 calc(var(--s) * 0.5); }
-.skill-desc { font-size: 14px; color: var(--fg-dim); line-height: 1.6; }
-.skill-link {
-  font-family: 'JetBrains Mono', monospace;
-  font-size: 11px;
-  color: var(--accent);
-  letter-spacing: 0.04em;
-  margin-top: auto;
-  padding-top: calc(var(--s) * 2);
-  display: inline-flex; align-items: center; gap: 6px;
-  border-top: 1px dashed var(--rule);
-  transition: gap .2s;
-}
-.skill-link:hover { gap: 12px; }
 
 /* ── Triangle (Section 04) ──────────────────────────────────────────────── */
 .triangle-wrap {
@@ -829,94 +667,17 @@ h1, h2, h3 { font-family: 'EB Garamond', 'Iowan Old Style', Georgia, serif; font
 /* .callout / .callout-tag / .callout-title / .callout-body: gone. The library's
    LL.Callout carries its own chrome (lib/ll-lib.css). Only .callout-grid stays. */
 
-/* ── Errors (Section 06) ──────────────────────────────────────────────────
-   Subgrid: each card spans 4 parent rows (title + Symptom/Cause/Fix). Rows
-   auto-size to the tallest content across cards in the same stripe (3 cards
-   per stripe at >=900px, 2 at 640-900px). Result: titles align, Symptom
-   blocks align, Cause blocks align, Fix blocks align. Same approach as the
-   phase cards in Section 01.
-*/
+/* ── Errors (Section 06): the grid of LL.ErrorCard ───────────────────────── */
 .errors-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  grid-auto-rows: auto;
-  grid-auto-flow: row;
-  column-gap: calc(var(--s) * 3);
-  row-gap: calc(var(--s) * 3);     /* gap between stripes (rows of cards) */
-  counter-reset: errno;
+  gap: calc(var(--s) * 3);
 }
 @media (max-width: 900px) {
   .errors-grid { grid-template-columns: repeat(2, 1fr); }
 }
 @media (max-width: 640px) {
   .errors-grid { grid-template-columns: 1fr; }
-}
-.error-card {
-  background: var(--surface);
-  border: 1px solid var(--border);
-  padding: 24px;
-  position: relative;
-  display: grid;
-  grid-template-rows: subgrid;
-  grid-template-columns: auto 1fr; /* counter on the left, title fills the rest */
-  grid-row: span 4;
-  column-gap: 16px;
-  row-gap: 0;
-}
-.error-card::before {
-  content: counter(errno, decimal-leading-zero);
-  counter-increment: errno;
-  grid-row: 1;
-  grid-column: 1;
-  align-self: baseline;
-  font-family: 'EB Garamond', serif; font-style: italic;
-  font-size: 40px;
-  color: var(--accent);
-  line-height: 1;
-  opacity: .7;
-}
-.error-title {
-  grid-row: 1;
-  grid-column: 2;
-  font-size: 18px; line-height: 2;
-  margin-bottom: 8px;
-  color: var(--fg);
-  border-bottom: 1px solid var(--rule);
-}
-.error-block {
-  grid-column: 1 / -1;             /* span both columns under the header */
-  padding: 12px 0;
-  display: flex;
-  flex-direction: column;
-}
-.error-block + .error-block {
-  border-top: 1px dashed var(--rule);
-}
-.error-block:last-child {
-  padding-bottom: 0;
-}
-.error-block:nth-child(2) { grid-row: 2; }
-.error-block:nth-child(3) { grid-row: 3; }
-.error-block:nth-child(4) { grid-row: 4; }
-.error-lbl {
-  font-family: 'JetBrains Mono', monospace;
-  font-size: 12px;
-  letter-spacing: 0.18em; text-transform: uppercase;
-  color: var(--accent);
-  display: block;
-  margin-bottom: 4px;
-}
-.error-text { font-size: 13.5px; color: var(--fg-dim); line-height: 1.55; }
-
-/* Single-column fallback: subgrid alignment is moot when each card stands
-   alone, so revert to a plain flex column with a 24px rhythm between blocks. */
-@media (max-width: 640px) {
-  .error-card {
-    grid-row: auto;
-    grid-template-rows: none;
-    display: flex;
-    flex-direction: column;
-  }
 }
 
 /* ── Champion cards (Section 07) ────────────────────────────────────────── */
@@ -926,22 +687,12 @@ h1, h2, h3 { font-family: 'EB Garamond', 'Iowan Old Style', Georgia, serif; font
   gap: calc(var(--s) * 3);
 }
 @media (max-width: 900px) { .champ-grid { grid-template-columns: 1fr; } }
-.champ-card {
-  background: var(--surface);
-  border: 1px solid var(--border);
-  position: relative;
-  overflow: hidden;
-  display: flex; flex-direction: column;
-  min-height: 460px;
-  transition: transform .25s, border-color .25s;
-}
-.champ-card:hover { transform: translateY(-4px); border-color: var(--accent); }
+/* The portrait is the media of an LL.Card, which draws the rule under it. */
 .champ-portrait {
   aspect-ratio: 1;
   background: var(--surface-2);
   position: relative;
   overflow: hidden;
-  border-bottom: 1px solid var(--border);
 }
 .champ-portrait img { width: 100%; height: 100%; object-fit: cover; }
 .champ-portrait[data-fallback="1"] img { display: none; }
@@ -965,30 +716,6 @@ h1, h2, h3 { font-family: 'EB Garamond', 'Iowan Old Style', Georgia, serif; font
   border: 1px solid var(--border);
   z-index: 2;
 }
-.champ-body { padding: calc(var(--s) * 3); display: flex; flex-direction: column; gap: calc(var(--s) * 1.5); flex: 1; }
-.champ-meta {
-  display: flex; justify-content: space-between; gap: 12px;
-  font-family: 'JetBrains Mono', monospace; font-size: 11px;
-  letter-spacing: 0.08em; color: var(--fg-mute);
-  text-transform: uppercase;
-  padding-bottom: calc(var(--s) * 1);
-  border-bottom: 1px dashed var(--rule);
-}
-.champ-name {
-  font-size: 34px; line-height: 1;
-  margin-top: calc(var(--s) * 0.5);
-}
-.champ-diff { font-size: 12px; color: var(--fg-mute); font-family: 'JetBrains Mono', monospace; }
-.champ-desc { font-size: 13.5px; color: var(--fg-dim); line-height: 1.55; }
-.champ-link {
-  margin-top: auto;
-  padding-top: calc(var(--s) * 2);
-  border-top: 1px dashed var(--rule);
-  font-family: 'JetBrains Mono', monospace; font-size: 11px;
-  color: var(--accent);
-  display: inline-flex; gap: 6px; align-items: center;
-}
-.champ-link:hover { gap: 12px; }
 
 /* ── Runes/Build (Section 08) ───────────────────────────────────────────── */
 .build-grid {
@@ -997,80 +724,9 @@ h1, h2, h3 { font-family: 'EB Garamond', 'Iowan Old Style', Georgia, serif; font
   gap: calc(var(--s) * 3);
 }
 @media (max-width: 900px) { .build-grid { grid-template-columns: 1fr; } }
-.build-block {
-  background: var(--surface);
-  border: 1px solid var(--border);
-  padding: calc(var(--s) * 3) calc(var(--s) * 4);
-}
-/* The archetype label is an LL.Eyebrow placed BEFORE the h3 in the DOM (never
-   inside a heading); row-reverse keeps it visually on the right of the title. */
-.build-head {
-  margin-bottom: calc(var(--s) * 3);
-  padding-bottom: calc(var(--s) * 1.5);
-  border-bottom: 1px solid var(--rule);
-  display: flex; flex-direction: row-reverse; justify-content: space-between; align-items: baseline;
-}
-.build-block h3 { font-size: 22px; }
-.build-row {
-  display: grid;
-  grid-template-columns: 90px 1fr;
-  gap: calc(var(--s) * 2);
-  padding: calc(var(--s) * 1.5) 0;
-  border-bottom: 1px dashed var(--rule);
-  align-items: baseline;
-}
-.build-row:last-child { border-bottom: 0; }
-.build-row dt {
-  font-family: 'JetBrains Mono', monospace;
-  font-size: 10.5px;
-  letter-spacing: 0.06em; text-transform: uppercase;
-  color: var(--fg-mute);
-}
-.build-row dd { margin: 0; font-size: 14px; color: var(--fg-dim); line-height: 1.5; }
 
-/* ── Matchups (Section 09) ──────────────────────────────────────────────── */
-.matchup-table {
-  width: 100%;
-  border-collapse: collapse;
-  font-size: 14px;
-  border: 1px solid var(--border);
-  background: var(--surface);
-}
-.matchup-table th, .matchup-table td {
-  text-align: left;
-  padding: calc(var(--s) * 2);
-  border-bottom: 1px solid var(--border);
-  vertical-align: top;
-}
-.matchup-table th {
-  font-family: 'JetBrains Mono', monospace;
-  font-size: 10.5px;
-  font-weight: 500;
-  letter-spacing: 0.12em; text-transform: uppercase;
-  color: var(--fg-mute);
-  background: var(--bg-soft);
-}
-.matchup-table tr:last-child td { border-bottom: 0; }
-.matchup-table td.m-name { color: var(--fg); font-family: 'EB Garamond', serif; font-size: 16px; }
-.matchup-table td.m-diff .pill {
-  display: inline-block;
-  font-family: 'JetBrains Mono', monospace;
-  font-size: 10px; letter-spacing: 0.08em; text-transform: uppercase;
-  padding: 3px 8px;
-  border: 1px solid currentColor;
-}
-.pill--easy { color: var(--success); }
-.pill--playable { color: var(--accent); }
-.pill--hard { color: var(--danger); }
-.matchup-table td { color: var(--fg-dim); }
-.matchup-table td.m-win b { color: var(--fg); font-weight: 500; }
-@media (max-width: 768px) {
-  .matchup-table, .matchup-table tbody, .matchup-table tr, .matchup-table td, .matchup-table thead { display: block; width: 100%; }
-  .matchup-table thead { display: none; }
-  .matchup-table tr { margin-bottom: calc(var(--s) * 2); border-bottom: 1px solid var(--border); padding: calc(var(--s) * 2); }
-  .matchup-table td { padding: calc(var(--s) * 1); border-bottom: 0; }
-  .matchup-table td::before { content: attr(data-label); display: block; font-family: 'JetBrains Mono', monospace; font-size: 10px; color: var(--fg-mute); text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 4px; }
-}
+/* ── Matchups (Section 09): LL.DataTable, stacked on phones ──── */
+.matchup-win { color: var(--fg); font-weight: 500; }
 
 /* ── Checklist (Section 10) ─────────────────────────────────────────────── */
 .checklist-wrap {
@@ -1110,40 +766,8 @@ h1, h2, h3 { font-family: 'EB Garamond', 'Iowan Old Style', Georgia, serif; font
 }
 .progress-readout.ready { color: var(--accent); }
 
-.checklist {
-  list-style: none; padding: 0; margin: 0;
-  background: var(--surface);
-  border: 1px solid var(--border);
-}
-.checklist li {
-  display: flex; gap: calc(var(--s) * 2.5);
-  padding: calc(var(--s) * 2.5) calc(var(--s) * 3);
-  border-bottom: 1px solid var(--rule);
-  cursor: pointer;
-  transition: background .15s;
-  align-items: flex-start;
-}
-.checklist li:last-child { border-bottom: 0; }
-.checklist li:hover { background: var(--surface-2); }
-.checklist li.done { opacity: .5; }
-.checklist li.done .checklist-text { text-decoration: line-through; text-decoration-color: var(--fg-mute); }
-.checklist-box {
-  width: 18px; height: 18px; flex-shrink: 0;
-  border: 1px solid var(--border);
-  background: var(--bg);
-  margin-top: 2px;
-  position: relative;
-  transition: border-color .15s, background .15s;
-}
-.checklist li:hover .checklist-box { border-color: var(--accent); }
-.checklist li.done .checklist-box { background: var(--accent); border-color: var(--accent); }
-.checklist li.done .checklist-box::after {
-  content: ""; position: absolute;
-  left: 5px; top: 2px; width: 5px; height: 9px;
-  border-right: 1.5px solid var(--bg); border-bottom: 1.5px solid var(--bg);
-  transform: rotate(45deg);
-}
-.checklist-text { font-size: 14.5px; color: var(--fg-dim); line-height: 1.5; }
+/* The rows are LL.Checkbox, which draws the frames. */
+.checklist { list-style: none; padding: 0; margin: 0; }
 
 /* ── Practice (Section 11) ──────────────────────────────────────────────── */
 .practice-grid {
@@ -1152,28 +776,10 @@ h1, h2, h3 { font-family: 'EB Garamond', 'Iowan Old Style', Georgia, serif; font
   gap: calc(var(--s) * 3);
 }
 @media (max-width: 900px) { .practice-grid { grid-template-columns: 1fr; } }
-.video-card {
-  background: var(--surface);
-  border: 1px solid var(--border);
-  padding: calc(var(--s) * 3);
-  display: flex; flex-direction: column; gap: calc(var(--s) * 2);
-  color: inherit; text-decoration: none;
-  transition: border-color .2s ease, transform .2s ease;
-}
-a.video-card { cursor: pointer; }
-a.video-card:hover, a.video-card:focus-visible {
-  border-color: var(--accent);
-  transform: translateY(-2px);
-}
-a.video-card:hover .video-title,
-a.video-card:focus-visible .video-title { color: var(--accent); }
-a.video-card:hover .video-thumb::before,
-a.video-card:focus-visible .video-thumb::before { background: rgba(8,12,20,.28); }
 .video-thumb {
   aspect-ratio: 16/9;
   background:
     repeating-linear-gradient(-45deg, var(--surface-2) 0 8px, var(--bg-soft) 8px 16px);
-  border: 1px solid var(--border);
   position: relative;
 }
 .video-thumb[data-empty="0"] {
@@ -1186,7 +792,6 @@ a.video-card:focus-visible .video-thumb::before { background: rgba(8,12,20,.28);
   content: ""; position: absolute; inset: 0; margin: auto;
   width: 46px; height: 46px; border-radius: 50%;
   background: rgba(8,12,20,.5); border: 1px solid var(--accent);
-  transition: background .2s ease;
 }
 .video-thumb::after {
   content: ""; position: absolute; inset: 0; margin: auto;
@@ -1205,22 +810,8 @@ a.video-card:focus-visible .video-thumb::before { background: rgba(8,12,20,.28);
   padding: 2px 6px;
   color: var(--fg);
 }
-.video-title { font-size: 18px; line-height: 1.25; }
-.video-meta {
-  font-family: 'JetBrains Mono', monospace;
-  font-size: 10.5px; letter-spacing: 0.08em; text-transform: uppercase;
-  color: var(--fg-mute);
-}
 .exercises { display: grid; grid-template-columns: 1fr 1fr; gap: calc(var(--s) * 3); margin-top: calc(var(--s) * 3); }
 @media (max-width: 900px) { .exercises { grid-template-columns: 1fr; } }
-.exercise {
-  background: var(--surface);
-  border-left: 2px solid var(--accent);
-  padding: calc(var(--s) * 3);
-  display: flex; flex-direction: column; gap: calc(var(--s) * 1.5);
-}
-.exercise-title { font-size: 18px; line-height: 1.25; }
-.exercise-text { font-size: 13.5px; color: var(--fg-dim); line-height: 1.6; }
 
 /* ── Footer ─────────────────────────────────────────────────────────────── */
 .footer {
@@ -1272,158 +863,42 @@ a.video-card:focus-visible .video-thumb::before { background: rgba(8,12,20,.28);
 }
 .disclaimer strong { color: var(--fg-dim); }
 
-/* ── Utility ────────────────────────────────────────────────────────────── */
-.center-col { max-width: 740px; margin: 0 auto; }
-
-/* ── Archetype switch (Section 08) ─────────────────────────────────────── */
-.archetype-switch {
-  display: flex;
-  gap: 0;
-  margin-bottom: calc(var(--s) * 4);
-  border: 1px solid var(--border);
-  background: var(--surface);
-}
-.archetype-tab {
-  flex: 1;
-  appearance: none;
-  background: transparent;
-  border: 0;
-  border-right: 1px solid var(--border);
-  padding: calc(var(--s) * 2) calc(var(--s) * 3);
-  display: flex;
-  align-items: baseline;
-  gap: 12px;
-  cursor: pointer;
-  color: var(--fg-dim);
-  text-align: left;
-  transition: background .15s, color .15s;
-}
-.archetype-tab:last-child { border-right: 0; }
-.archetype-tab:hover { background: var(--surface-2); color: var(--fg); }
-.archetype-tab.is-active { background: var(--surface-2); color: var(--fg); }
-.archetype-tab .label {
-  font-size: 18px;
-}
-.archetype-tab.is-active {
-  position: relative;
-}
-.archetype-tab.is-active::after {
-  content: "";
-  position: absolute;
-  left: 0; right: 0; bottom: -1px;
-  height: 1px;
-  background: var(--accent);
-}
-/* Phones: three tabs side by side outgrow the column, so they stack. */
-@media (max-width: 768px) {
-  .archetype-switch { flex-direction: column; }
-  .archetype-tab { border-right: 0; border-bottom: 1px solid var(--border); }
-  .archetype-tab:last-child { border-bottom: 0; }
-}
-
-/* ── Sidebar TOC ─────────────────────────────────────────────────────────
-   Fixed left rail listing all 11 sections. Hidden when there isn't enough
-   side gutter to fit it without colliding with the centered .shell (1200px).
-*/
-.toc {
+/* ── Contents rail ──────────────────────────────────────────────────────────
+   The fixed slot of LL.Toc, in the left gutter of the centered .shell
+   (1200px). Full list from 1480px. From 1360 to 1479px the gutter only holds
+   the numbers: .toc-text, the product's own span inside each label, leaves
+   the line and shows beside the number on hover and focus. Below 1360px the
+   title of the list no longer fits the gutter, so the rail is hidden. */
+.toc-slot {
   position: fixed;
   top: 50%;
-  left: calc(var(--s) * 3);
+  left: calc(var(--s) * 2);
   transform: translateY(-50%);
   z-index: var(--z-toc);
-  width: 188px;
-  padding: 14px 0;
-  pointer-events: auto;
 }
-.toc-label {
-  font-size: 10px;
-  letter-spacing: 0.18em;
-  text-transform: uppercase;
-  color: var(--fg-mute);
-  padding: 0 0 10px 14px;
-  border-bottom: 1px solid var(--rule);
-  margin-bottom: 8px;
-}
-.toc-list {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-  display: flex;
-  flex-direction: column;
-}
-.toc-item {
-  position: relative;
-}
-.toc-link {
-  display: grid;
-  grid-template-columns: 22px 1fr;
-  gap: 10px;
-  align-items: baseline;
-  padding: 6px 14px 6px 14px;
-  color: var(--fg-mute);
-  font-size: 12.5px;
-  line-height: 1.3;
-  border-left: 1px solid var(--rule);
-  transition: color .15s, border-color .15s, background .15s;
-  cursor: pointer;
-  text-decoration: none;
-}
-.toc-link:hover {
-  color: var(--fg-dim);
-  border-left-color: var(--border);
-}
-.toc-num {
-  font-size: 10.5px;
-  color: var(--fg-mute);
-  letter-spacing: 0.04em;
-  font-feature-settings: "tnum";
-}
-.toc-text {
-  font-family: 'Inter', ui-sans-serif, system-ui, sans-serif;
-  font-weight: 500;
-  letter-spacing: -0.005em;
-}
-.toc-item.is-active .toc-link {
-  color: var(--accent);
-  border-left-color: var(--accent);
-}
-.toc-item.is-active .toc-num {
-  color: var(--accent);
-}
-
-/* Compact numbers-only rail when there isn't room for full labels. */
 @media (max-width: 1479px) {
-  .toc { width: auto; }
-  .toc-label { display: none; }
-  .toc-link {
-    grid-template-columns: 22px;
-    padding: 8px 10px;
-    border-left: 0;
-    border-right: 1px solid var(--rule);
-  }
-  .toc-text {
+  .toc-slot .toc-text {
     position: absolute;
-    left: calc(100% + 10px);
+    left: calc(100% + var(--s));
     top: 50%;
     transform: translateY(-50%);
     background: var(--surface);
     border: 1px solid var(--border);
-    padding: 4px 10px;
-    font-size: 12px;
+    padding: calc(var(--s) * 0.5) var(--s);
     white-space: nowrap;
     opacity: 0;
     pointer-events: none;
     transition: opacity .12s;
   }
-  .toc-link:hover .toc-text {
-    opacity: 1;
-  }
-  .toc-link:hover { border-right-color: var(--border); }
-  .toc-item.is-active .toc-link { border-right-color: var(--accent); }
+  .toc-slot a:hover .toc-text,
+  .toc-slot a:focus-visible .toc-text { opacity: 1; }
 }
-
-@media (max-width: 1199px) {
-  .toc { display: none; }
+@media (max-width: 1359px) {
+  .toc-slot { display: none; }
+}
+/* A click in the list scrolls to the section instead of jumping to it. */
+@media (prefers-reduced-motion: no-preference) {
+  html:has(.toc-slot) { scroll-behavior: smooth; }
 }
 
 /* ── Landing buttons: provided by LearningLeagues-Lib since 2026-08-30
@@ -1544,12 +1019,6 @@ a.video-card:focus-visible .video-thumb::before { background: rgba(8,12,20,.28);
   font-size: 10px; color: var(--fg-mute); letter-spacing: 0.06em;
 }
 .fund-cell-label { font-size: 13px; color: var(--fg); line-height: 1.3; font-family: 'EB Garamond', serif; font-size: 16px; }
-.fund-credit {
-  margin-top: calc(var(--s) * 2);
-  font-size: 9.5px; letter-spacing: 0.16em;
-  color: var(--fg-mute);
-  align-self: flex-end;
-}
 
 /* ── Landing: Roles section (signature) ────────────────────────────────── */
 .roles-section { padding: calc(var(--s) * 14) 0; border-top: 1px solid var(--rule); }
@@ -1764,45 +1233,21 @@ a.video-card:focus-visible .video-thumb::before { background: rgba(8,12,20,.28);
 
 /* ── Glossary page ──────────────────────────────────────────────────────── */
 
-/* Letter jumper: sticky horizontal index, A B C... */
+/* Sticky slot of LL.LetterNav. */
 .glossary-jumper {
-  display: flex;
-  flex-wrap: wrap;
-  gap: calc(var(--s) * 1);
   margin-bottom: calc(var(--s) * 6);
-  padding-bottom: calc(var(--s) * 3);
+  padding-block: calc(var(--s) * 2) calc(var(--s) * 3);
   border-bottom: 1px dashed var(--rule);
   position: sticky;
   top: var(--nav-h);
   background: var(--bg);
   z-index: var(--z-sticky);
-  padding-top: calc(var(--s) * 2);
-}
-.glossary-jumper-link {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  min-width: 32px;
-  height: 32px;
-  padding: 0 8px;
-  border: 1px solid var(--border);
-  color: var(--fg-mute);
-  font-size: 11px;
-  letter-spacing: 0.16em;
-  text-decoration: none;
-  transition: border-color .15s, color .15s, background .15s;
-}
-.glossary-jumper-link:hover,
-.glossary-jumper-link:focus-visible {
-  border-color: var(--accent);
-  color: var(--accent);
-  background: var(--gold-soft);
-  outline: none;
 }
 
 /* Letter groups: A / B / ... section banners */
 .glossary-group {
-  scroll-margin-top: 112px; /* offset for sticky nav + jumper */
+  /* Sticky header + letter slot (73px, one row of letters) + 16px. */
+  scroll-margin-top: calc(var(--nav-h) + var(--s) * 11);
   margin-bottom: calc(var(--s) * 6);
 }
 .glossary-letter {
@@ -1824,41 +1269,11 @@ a.video-card:focus-visible .video-thumb::before { background: rgba(8,12,20,.28);
   opacity: .55;
 }
 
-/* The list itself */
-.glossary-list {
-  margin: 0;
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 0;
-}
-.glossary-entry {
-  display: grid;
-  grid-template-columns: 200px 1fr;
-  gap: calc(var(--s) * 3);
-  padding: calc(var(--s) * 2) 0;
-  border-bottom: 1px dashed var(--rule);
-  align-items: baseline;
-}
-.glossary-entry:last-child { border-bottom: 0; }
-.glossary-term {
-  font-family: 'EB Garamond', serif;
-  font-size: 18px;
-  color: var(--fg);
-  font-weight: 500;
-  margin: 0;
-}
-.glossary-def {
-  font-size: 14.5px;
-  color: var(--fg-dim);
-  line-height: 1.55;
-  margin: 0;
-}
 @media (max-width: 768px) {
-  .glossary-entry {
-    grid-template-columns: 1fr;
-    gap: calc(var(--s) * 0.5);
-  }
   .glossary-letter { font-size: 44px; }
-  .glossary-jumper { top: 56px; }
+}
+/* Phones: the letters take up to three rows. */
+@media (max-width: 640px) {
+  .glossary-group { scroll-margin-top: calc(var(--nav-h) + var(--s) * 21); }
 }
 

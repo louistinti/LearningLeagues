@@ -78,23 +78,20 @@ function GlossaryList() {
         />
       </div>
 
-      <nav className="glossary-jumper" aria-label="Letter index">
-        {letters.map((l) => (
-          <a key={l} href={`#letter-${l}`} className="glossary-jumper-link mono">{l}</a>
-        ))}
-      </nav>
+      <div className="glossary-jumper">
+        <LL.LetterNav
+          label="Letter index"
+          items={letters.map((l) => ({ label: l, href: `#letter-${l}` }))}
+        />
+      </div>
 
       {letters.map((l) => (
         <div key={l} className="glossary-group" id={`letter-${l}`}>
           <h3 className="glossary-letter serif">{l}</h3>
-          <dl className="glossary-list">
-            {groups[l].map(([term, def]) => (
-              <div key={term} className="glossary-entry">
-                <dt className="glossary-term">{term}</dt>
-                <dd className="glossary-def">{def}</dd>
-              </div>
-            ))}
-          </dl>
+          <LL.DescriptionList
+            variant="glossary"
+            items={groups[l].map(([term, description]) => ({ term, description }))}
+          />
         </div>
       ))}
     </section>
