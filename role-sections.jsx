@@ -13,6 +13,8 @@ function ChampionPortrait({ name, label }) {
   );
 }
 
+// The phase cards stay hand-written: subgrid lines up item 01, 02 and 03 across
+// the three cards, and LL.Card keeps its own inner layout.
 function SectionPhases({ num, id, title, lede, phases }) {
   return (
     <section className="section shell" id={id}>
@@ -44,12 +46,15 @@ function SectionSkills({ num, id, title, lede, skills }) {
       </div>
       <div className="skills-grid">
         {skills.map((s, i) => (
-          <article key={i} className="skill">
-            <span className="skill-num">{String(i + 1).padStart(2, "0")} / {String(skills.length).padStart(2, "0")}</span>
-            <h3 className="skill-title serif">{s.title}</h3>
-            <p className="skill-desc">{s.desc}</p>
-            <a className="skill-link" href="#">{s.link} →</a>
-          </article>
+          <LL.Card
+            key={i}
+            corners="pair"
+            eyebrow={`${String(i + 1).padStart(2, "0")} / ${String(skills.length).padStart(2, "0")}`}
+            title={s.title}
+            footer={<LL.ArrowLink href="#">{s.link}</LL.ArrowLink>}
+          >
+            {s.desc}
+          </LL.Card>
         ))}
       </div>
     </section>
@@ -271,7 +276,14 @@ function SectionErrors({ num, id, title, lede, errors }) {
       </div>
       <div className="errors-grid">
         {errors.map((e, i) => (
-          <ErrorCard key={i} title={e.title} symptom={e.s} cause={e.c} fix={e.f} />
+          <LL.ErrorCard
+            key={i}
+            num={String(i + 1).padStart(2, "0")}
+            title={e.title}
+            symptom={e.s}
+            cause={e.c}
+            fix={e.f}
+          />
         ))}
       </div>
     </section>
@@ -286,97 +298,100 @@ function SectionChampions({ num, id, title, lede, champions }) {
       </div>
       <div className="champ-grid">
         {champions.map((c) => (
-          <article key={c.name} className="champ-card">
-            <ChampionPortrait name={c.name} label={`PORTRAIT · ${(c.display || c.name).toUpperCase()}`} />
-            <div className="champ-body">
-              <div className="champ-meta">
-                <LL.Eyebrow tone="accent">{c.tag}</LL.Eyebrow>
-                <span>Diff · {c.diff}</span>
-              </div>
-              <h3 className="champ-name serif">{c.display || c.name}</h3>
-              <p className="champ-desc">{c.desc}</p>
-              <a className="champ-link" href="#">Full profile →</a>
-            </div>
-          </article>
+          <LL.Card
+            key={c.name}
+            media={<ChampionPortrait name={c.name} label={`PORTRAIT · ${(c.display || c.name).toUpperCase()}`} />}
+            eyebrow={c.tag}
+            meta={`Diff · ${c.diff}`}
+            title={c.display || c.name}
+            footer={<LL.ArrowLink href="#">Full profile</LL.ArrowLink>}
+          >
+            {c.desc}
+          </LL.Card>
         ))}
       </div>
     </section>
+  );
+}
+
+// One panel per archetype: the runes and the build path, side by side.
+function BuildPanel({ label, runes, build }) {
+  const rows = (pairs) => pairs.map(([term, description]) => ({ term, description }));
+  return (
+    <div className="build-grid">
+      <LL.Card eyebrow={label} title="Default runes">
+        <LL.DescriptionList items={rows(runes)} />
+      </LL.Card>
+      <LL.Card eyebrow={label} title="Build path">
+        <LL.DescriptionList items={rows(build)} />
+      </LL.Card>
+    </div>
   );
 }
 
 function SectionBuild({ num, id, title, lede, build }) {
-  const keys = Object.keys(build);
-  const [archetype, setArchetype] = React.useState(keys[0]);
-  const cur = build[archetype];
   return (
     <section className="section shell" id={id}>
       <div className="section-head-slot">
         <LL.SectionHead num={num} title={title} lede={lede} />
       </div>
-      <div className="archetype-switch" role="tablist" aria-label="Archetype">
-        {keys.map((k, i) => (
-          <button
-            key={k}
-            role="tab"
-            aria-selected={archetype === k}
-            className={"archetype-tab" + (archetype === k ? " is-active" : "")}
-            onClick={() => setArchetype(k)}
-          >
-            <LL.Eyebrow tone={archetype === k ? "accent" : "dim"}>{String(i + 1).padStart(2, "0")}</LL.Eyebrow>
-            <span className="label serif">{build[k].label}</span>
-          </button>
-        ))}
-      </div>
-      <div className="build-grid">
-        <div className="build-block">
-          <div className="build-head">
-            <LL.Eyebrow tone="accent">{cur.label}</LL.Eyebrow>
-            <h3 className="serif">Default runes</h3>
-          </div>
-          <dl>
-            {cur.runes.map(([k, v], i) => (
-              <div key={i} className="build-row"><dt>{k}</dt><dd>{v}</dd></div>
-            ))}
-          </dl>
-        </div>
-        <div className="build-block">
-          <div className="build-head">
-            <LL.Eyebrow tone="accent">{cur.label}</LL.Eyebrow>
-            <h3 className="serif">Build path</h3>
-          </div>
-          <dl>
-            {cur.build.map(([k, v], i) => (
-              <div key={i} className="build-row"><dt>{k}</dt><dd>{v}</dd></div>
-            ))}
-          </dl>
-        </div>
-      </div>
+      <LL.Tabs
+        label="Archetype"
+        items={Object.entries(build).map(([k, mode], i) => ({
+          id: k,
+          tag: String(i + 1).padStart(2, "0"),
+          label: mode.label,
+          panel: <BuildPanel {...mode} />,
+        }))}
+      />
     </section>
   );
 }
 
+const MATCHUP_COLUMNS = [
+  { key: "matchup", label: "Matchup", rowHeader: true },
+  { key: "difficulty", label: "Difficulty", mono: true },
+  { key: "win", label: "You win if…" },
+  { key: "lose", label: "You lose if…" },
+];
+const MATCHUP_TONES = { Easy: "success", Playable: "warn", Hard: "danger" };
+
+// One matchup as a card: four columns of sentences do not fit a phone, where
+// LL.DataTable scrolls sideways and hides the "You lose if" column.
+function MatchupCard({ matchup, difficulty, win, lose }) {
+  return (
+    <LL.Card title={matchup} meta={difficulty}>
+      <LL.DescriptionList
+        items={[
+          { term: "You win if", description: win },
+          { term: "You lose if", description: lose },
+        ]}
+      />
+    </LL.Card>
+  );
+}
+
 function SectionMatchups({ num, id, title, lede, matchups }) {
-  const pillClass = (d) => "pill pill--" + d.toLowerCase();
+  const rows = matchups.map(([matchup, difficulty, win, lose]) => ({
+    id: matchup,
+    cells: {
+      matchup,
+      difficulty: <LL.Badge tone={MATCHUP_TONES[difficulty]}>{difficulty}</LL.Badge>,
+      win: <strong className="matchup-win">{win}</strong>,
+      lose,
+    },
+  }));
   return (
     <section className="section shell" id={id}>
       <div className="section-head-slot">
         <LL.SectionHead num={num} title={title} lede={lede} />
       </div>
-      <table className="matchup-table">
-        <thead>
-          <tr><th>Matchup</th><th>Difficulty</th><th>You win if…</th><th>You lose if…</th></tr>
-        </thead>
-        <tbody>
-          {matchups.map((r, i) => (
-            <tr key={i}>
-              <td data-label="Matchup" className="m-name">{r[0]}</td>
-              <td data-label="Difficulty" className="m-diff"><span className={pillClass(r[1])}>{r[1]}</span></td>
-              <td data-label="You win if" className="m-win"><b>{r[2]}</b></td>
-              <td data-label="You lose if" className="m-lose">{r[3]}</td>
-            </tr>
-          ))}
-        </tbody>
-      </table>
+      <div className="matchup-table">
+        <LL.DataTable caption={title} hideCaption columns={MATCHUP_COLUMNS} rows={rows} />
+      </div>
+      <div className="matchup-cards">
+        {rows.map((r) => <MatchupCard key={r.id} {...r.cells} />)}
+      </div>
     </section>
   );
 }
@@ -425,17 +440,8 @@ function SectionChecklist({ num, id, title, lede, storageKey, items, threshold =
         </div>
         <ul className="checklist" role="list">
           {items.map((txt, i) => (
-            <li
-              key={i}
-              className={checked[i] ? "done" : ""}
-              onClick={() => toggle(i)}
-              onKeyDown={(e) => { if (e.key === " " || e.key === "Enter") { e.preventDefault(); toggle(i); } }}
-              tabIndex="0"
-              role="checkbox"
-              aria-checked={checked[i]}
-            >
-              <span className="checklist-box" aria-hidden="true"></span>
-              <span className="checklist-text">{txt}</span>
+            <li key={i}>
+              <LL.Checkbox variant="row" label={txt} checked={checked[i]} onChange={() => toggle(i)} />
             </li>
           ))}
         </ul>
@@ -463,6 +469,7 @@ function SectionPractice({ num, id, title, lede, videos = [], drills = [] }) {
           const ytId = youtubeId(v.url);
           const thumb = v.thumb || (ytId ? `https://img.youtube.com/vi/${ytId}/hqdefault.jpg` : null);
           // Whole card is the link when we have a URL; otherwise a plain article.
+          // Hand-written: LL.Card has no way to open a link in a new tab.
           const Card = v.url ? "a" : "article";
           const linkProps = v.url ? { href: v.url, target: "_blank", rel: "noopener noreferrer" } : {};
           return (
@@ -476,18 +483,16 @@ function SectionPractice({ num, id, title, lede, videos = [], drills = [] }) {
               </div>
               <span className="video-meta">Video · {v.creator}</span>
               <h3 className="video-title serif">{v.title}</h3>
-              <p className="exercise-text">{v.desc}</p>
+              <p className="video-desc">{v.desc}</p>
             </Card>
           );
         })}
       </div>
       <div className="exercises">
         {drills.map((d, i) => (
-          <article key={i} className="exercise">
-            <LL.Eyebrow tone="accent">{d.tag}</LL.Eyebrow>
-            <h4 className="exercise-title serif">{d.title}</h4>
-            <p className="exercise-text">{d.body}</p>
-          </article>
+          <LL.Card key={i} rail eyebrow={d.tag} title={d.title} headingLevel={4}>
+            {d.body}
+          </LL.Card>
         ))}
       </div>
     </section>
