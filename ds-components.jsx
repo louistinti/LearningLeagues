@@ -280,7 +280,7 @@ function ErrorCardShowcase() {
   return (
     <div className="callout-grid">
       {sample.map((e, i) => (
-        <LL.ErrorCard key={i} num={String(i + 1).padStart(2, "0")} title={e.title} symptom={e.s} cause={e.c} fix={e.f} />
+        <LL.ErrorCard key={i} alignRows num={String(i + 1).padStart(2, "0")} title={e.title} symptom={e.s} cause={e.c} fix={e.f} />
       ))}
     </div>
   );

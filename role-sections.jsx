@@ -278,6 +278,7 @@ function SectionErrors({ num, id, title, lede, errors }) {
         {errors.map((e, i) => (
           <LL.ErrorCard
             key={i}
+            alignRows
             num={String(i + 1).padStart(2, "0")}
             title={e.title}
             symptom={e.s}
@@ -356,21 +357,6 @@ const MATCHUP_COLUMNS = [
 ];
 const MATCHUP_TONES = { Easy: "success", Playable: "warn", Hard: "danger" };
 
-// One matchup as a card: four columns of sentences do not fit a phone, where
-// LL.DataTable scrolls sideways and hides the "You lose if" column.
-function MatchupCard({ matchup, difficulty, win, lose }) {
-  return (
-    <LL.Card title={matchup} meta={difficulty}>
-      <LL.DescriptionList
-        items={[
-          { term: "You win if", description: win },
-          { term: "You lose if", description: lose },
-        ]}
-      />
-    </LL.Card>
-  );
-}
-
 function SectionMatchups({ num, id, title, lede, matchups }) {
   const rows = matchups.map(([matchup, difficulty, win, lose]) => ({
     id: matchup,
@@ -386,12 +372,7 @@ function SectionMatchups({ num, id, title, lede, matchups }) {
       <div className="section-head-slot">
         <LL.SectionHead num={num} title={title} lede={lede} />
       </div>
-      <div className="matchup-table">
-        <LL.DataTable caption={title} hideCaption columns={MATCHUP_COLUMNS} rows={rows} />
-      </div>
-      <div className="matchup-cards">
-        {rows.map((r) => <MatchupCard key={r.id} {...r.cells} />)}
-      </div>
+      <LL.DataTable stacked caption={title} hideCaption columns={MATCHUP_COLUMNS} rows={rows} />
     </section>
   );
 }
@@ -468,23 +449,25 @@ function SectionPractice({ num, id, title, lede, videos = [], drills = [] }) {
         {videos.map((v, i) => {
           const ytId = youtubeId(v.url);
           const thumb = v.thumb || (ytId ? `https://img.youtube.com/vi/${ytId}/hqdefault.jpg` : null);
-          // Whole card is the link when we have a URL; otherwise a plain article.
-          // Hand-written: LL.Card has no way to open a link in a new tab.
-          const Card = v.url ? "a" : "article";
-          const linkProps = v.url ? { href: v.url, target: "_blank", rel: "noopener noreferrer" } : {};
           return (
-            <Card key={i} className="video-card" data-clickable={v.url ? "1" : "0"} {...linkProps}>
-              <div
-                className="video-thumb"
-                data-empty={thumb ? "0" : "1"}
-                style={thumb ? { backgroundImage: `url(${thumb})` } : undefined}
-              >
-                {v.duration ? <span className="video-duration">{v.duration}</span> : null}
-              </div>
-              <span className="video-meta">Video · {v.creator}</span>
-              <h3 className="video-title serif">{v.title}</h3>
-              <p className="video-desc">{v.desc}</p>
-            </Card>
+            <LL.Card
+              key={i}
+              href={v.url || undefined}
+              external={Boolean(v.url)}
+              eyebrow={`Video · ${v.creator}`}
+              title={v.title}
+              media={
+                <div
+                  className="video-thumb"
+                  data-empty={thumb ? "0" : "1"}
+                  style={thumb ? { backgroundImage: `url(${thumb})` } : undefined}
+                >
+                  {v.duration ? <span className="video-duration">{v.duration}</span> : null}
+                </div>
+              }
+            >
+              {v.desc}
+            </LL.Card>
           );
         })}
       </div>

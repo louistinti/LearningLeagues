@@ -238,15 +238,14 @@ function MobileMenu({ links, activeKey }) {
 
   return (
     <>
-      <button
-        type="button"
-        className="nav-burger"
-        aria-label={open ? "Close menu" : "Open menu"}
-        aria-expanded={open}
-        onClick={() => setOpen((o) => !o)}
-      >
-        <span className={"nav-burger-icon" + (open ? " is-open" : "")}><i></i><i></i><i></i></span>
-      </button>
+      <span className="nav-burger">
+        <LL.IconButton
+          icon={open ? "close" : "menu"}
+          label="Menu"
+          expanded={open}
+          onClick={() => setOpen((o) => !o)}
+        />
+      </span>
       {open && (
         <>
           <div className="nav-mobile-scrim" onClick={() => setOpen(false)} />

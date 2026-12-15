@@ -143,6 +143,7 @@ function InCardDialog({ rootId, onClose }) {
   return (
     <LL.Dialog
       open
+      size="lg"
       onClose={onClose}
       eyebrow={
         (sel.tier === "primary" ? "Primary skill" : "Connected skill") +
@@ -150,37 +151,40 @@ function InCardDialog({ rootId, onClose }) {
       }
       title={sel.name}
     >
-      <p>{sel.lede}</p>
-
-      <div className="ft-incard-viz">
-        <svg className="ft-incard-svg" viewBox="10 10 380 380">
-          {kids.map((k) => (
-            <line key={"e" + k.id} className={"ft-incard-edge" + (selId === k.id || selId === rootId ? " is-active" : "")} x1={cx} y1={cy} x2={k.x} y2={k.y} />
-          ))}
-          <InCardNode x={cx} y={cy} r={CENTER_R} name={root.name} center active={selId === rootId} onSelect={() => setSelId(rootId)} />
-          {kids.map((k) => (
-            <InCardNode key={k.id} x={k.x} y={k.y} r={LEAF_R} name={FUND_BY_ID[k.id].name} active={selId === k.id} onSelect={() => setSelId(k.id)} />
-          ))}
-        </svg>
-      </div>
-
-      {selConnects.length > 0 ? (
-        <>
-          <div className="label-slot ft-connect-label"><LL.Eyebrow>Feeds into</LL.Eyebrow></div>
-          <div className="ft-connect-list">
-            {selConnects.map((c) => (
-              <button key={c} className="ft-connect-row" onClick={() => setSelId(c)}>
-                <span className="arw">→</span>
-                <span className="ft-connect-name serif">{FUND_BY_ID[c].name}</span>
-              </button>
+      <div className="ft-incard">
+        <div className="ft-incard-viz">
+          <svg className="ft-incard-svg" viewBox="10 10 380 380">
+            {kids.map((k) => (
+              <line key={"e" + k.id} className={"ft-incard-edge" + (selId === k.id || selId === rootId ? " is-active" : "")} x1={cx} y1={cy} x2={k.x} y2={k.y} />
             ))}
-          </div>
-        </>
-      ) : (
-        <p className="ft-incard-note">
-          A skill others lean on. Click the centre to step back out.
-        </p>
-      )}
+            <InCardNode x={cx} y={cy} r={CENTER_R} name={root.name} center active={selId === rootId} onSelect={() => setSelId(rootId)} />
+            {kids.map((k) => (
+              <InCardNode key={k.id} x={k.x} y={k.y} r={LEAF_R} name={FUND_BY_ID[k.id].name} active={selId === k.id} onSelect={() => setSelId(k.id)} />
+            ))}
+          </svg>
+        </div>
+
+        <div className="ft-incard-info">
+          <p>{sel.lede}</p>
+          {selConnects.length > 0 ? (
+            <>
+              <div className="label-slot ft-connect-label"><LL.Eyebrow>Feeds into</LL.Eyebrow></div>
+              <div className="ft-connect-list">
+                {selConnects.map((c) => (
+                  <button key={c} className="ft-connect-row" onClick={() => setSelId(c)}>
+                    <span className="arw">→</span>
+                    <span className="ft-connect-name serif">{FUND_BY_ID[c].name}</span>
+                  </button>
+                ))}
+              </div>
+            </>
+          ) : (
+            <p className="ft-incard-note">
+              A skill others lean on. Click the centre to step back out.
+            </p>
+          )}
+        </div>
+      </div>
     </LL.Dialog>
   );
 }

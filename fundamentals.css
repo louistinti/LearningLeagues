@@ -46,15 +46,27 @@
 .ft-card-cta { display: inline-flex; align-items: center; gap: var(--s); color: var(--accent); white-space: nowrap; }
 
 /* ── In-card radial tree (inside LL.Dialog) ────────────────────────────────── */
-/* A full-width band: it runs over the dialog's own 24px body padding. */
+/* Two columns that run to the edges of the dialog, over its 24px body padding;
+   one above the other on phones. */
+.ft-incard {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr;
+  margin: calc(var(--s) * -3);
+}
 .ft-incard-viz {
-  margin: calc(var(--s) * 3) calc(var(--s) * -3);
+  display: flex; align-items: center;
   background:
     radial-gradient(circle at 50% 50%, color-mix(in oklab, var(--accent) 7%, transparent), transparent 60%),
     var(--bg-soft);
-  border-block: 1px solid var(--border-soft);
+  border-right: 1px solid var(--border-soft);
 }
-.ft-incard-svg { display: block; width: 100%; max-width: 380px; margin-inline: auto; }
+.ft-incard-info { min-width: 0; padding: calc(var(--s) * 3); }
+.ft-incard-info .ft-connect-label { margin-top: calc(var(--s) * 4); }
+@media (max-width: 768px) {
+  .ft-incard { grid-template-columns: 1fr; }
+  .ft-incard-viz { border-right: 0; border-bottom: 1px solid var(--border-soft); }
+}
+.ft-incard-svg { display: block; width: 100%; max-width: 420px; margin-inline: auto; }
 .ft-incard-edge { stroke: var(--border); stroke-width: 1; }
 .ft-incard-edge.is-active { stroke: var(--accent); stroke-width: 1.4; }
 .ft-incard-node { cursor: pointer; }
