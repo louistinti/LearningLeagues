@@ -34,9 +34,7 @@ function LandingHero() {
               </LL.Button>
               <LL.Button variant="secondary" href="Quiz.html">
                 <span>Role quiz</span>
-                <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" strokeWidth="1.4" strokeLinecap="square">
-                  <path d="M3 8h10M9 4l4 4-4 4" />
-                </svg>
+                <LL.Icon name="arrow-right" />
               </LL.Button>
             </div>
 
@@ -91,9 +89,7 @@ function Showcase({ id, eyebrow, title, lede, ctaLabel, ctaHref, variant, childr
             <div className="showcase-cta">
               <LL.Button href={ctaHref}>
                 <span>{ctaLabel}</span>
-                <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" strokeWidth="1.4" strokeLinecap="square">
-                  <path d="M3 8h10M9 4l4 4-4 4" />
-                </svg>
+                <LL.Icon name="arrow-right" />
               </LL.Button>
             </div>
           </div>
@@ -254,20 +250,18 @@ function LandingNav() {
         </a>
         <nav className="nav-links" aria-label="Primary">
           <a className="nav-link" href="#s-fundamentals">Fundamentals</a>
-          <RolesDropdown />
+          <RolesMenu />
           <a className="nav-link" href="#">Champions</a>
           <a className="nav-link" href="#s-training">Training</a>
           <a className="nav-link" href="#s-resources">Resources</a>
           <a className="nav-link" href="Glossary.html">Glossary</a>
         </nav>
         <div className="nav-right">
-          <LangSwitcher />
+          <LangMenu />
           <span className="nav-cta-wrap">
             <LL.Button variant="secondary" href="Quiz.html">
               <span>Role quiz</span>
-              <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" strokeWidth="1.4" strokeLinecap="square">
-                <path d="M3 8h10M9 4l4 4-4 4" />
-              </svg>
+              <LL.Icon name="arrow-right" />
             </LL.Button>
           </span>
           <MobileMenu links={mobileLinks} />

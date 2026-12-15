@@ -1,8 +1,8 @@
 // components.jsx: shared primitives for the role guide pages.
 
 /* ── Shared design-token data (single source of truth) ─────────────────────
-   LL_TIERS is consumed by ds-foundations.jsx (palette swatches) and
-   ds-patterns.jsx (TierDisplayPattern, Leaderboard). The "var" field points
+   LL_TIERS is consumed by ds-foundations.jsx (palette swatches); a player's
+   rank is the library's LL.TierBadge. The "var" field points
    to the live CSS token in styles.css; "hex" is documentation only and is
    the same hex the token resolves to in every palette.
    ──────────────────────────────────────────────────────────────────────── */
@@ -61,9 +61,10 @@ class ErrorBoundary extends React.Component {
 
 /* ── Glossary ─────────────────────────────────────────────────────────────
    Single source of truth for short, inline LoL term definitions. Use the
-   <Gloss term="..."/> component on the FIRST mention of a term in a guide
-   to wrap it in a dotted underline + native tooltip. If a term is missing
-   here, add it once. Never inline glosses ad-hoc in section files.
+   <Gloss term="..."/> component on the FIRST mention of a term in a guide:
+   the library's LL.Gloss underlines it and opens a bubble with the
+   definition. If a term is missing here, add it once. Never inline glosses
+   ad-hoc in section files.
    ──────────────────────────────────────────────────────────────────────── */
 const LL_GLOSSARY = {
   "CS":            "Creep Score: minions you last-hit for gold.",
@@ -124,46 +125,22 @@ const LL_GLOSSARY = {
 
 /* <Gloss term="CS">CS</Gloss>
    <Gloss term="vision score" def="custom override if you must" />
-   First-mention helper. Looks up term in LL_GLOSSARY; def prop wins if given.
-   Renders an <abbr> with a native tooltip: no JS hover state needed. */
+   Thin product wrapper: looks the term up in LL_GLOSSARY (def wins if given)
+   and renders LL.Gloss. The bubble gets a heading only when the sentence uses
+   another form of the term. No definition: plain text, no empty bubble. */
 function Gloss({ term, def, children }) {
-  const title = def || LL_GLOSSARY[term] || LL_GLOSSARY[term && term.toLowerCase()];
+  const definition = def || LL_GLOSSARY[term] || LL_GLOSSARY[term && term.toLowerCase()];
+  const word = children || term;
+  if (!definition) return <>{word}</>;
+  const sameWord = typeof word === "string" && word.toLowerCase() === term.toLowerCase();
   return (
-    <abbr className="gloss" title={title} data-term={term}>
-      {children || term}
-    </abbr>
+    <LL.Gloss term={sameWord ? undefined : term} definition={definition}>{word}</LL.Gloss>
   );
 }
 
 /* ── Callout: now the library's LL.Callout (LearningLeagues-Lib, vendored in
    lib/ll-lib.jsx): <LL.Callout type="key|pro|trap" title="…">body</LL.Callout>.
    type is required (no fallback); the label and glyph come from the type. */
-
-/* ── ErrorCard: Symptom / Cause / Fix template ───────────────────────────
-   <ErrorCard title="" symptom={…} cause={…} fix={…} />
-   The §06 "6 mistakes" pattern lifted into a single component so every
-   future role guide uses the exact same Symptom/Cause/Fix triad without
-   re-implementing the markup. Children of each field can be a string or
-   JSX (e.g. <Gloss term="vision score" /> inside symptom). */
-function ErrorCard({ title, symptom, cause, fix }) {
-  return (
-    <article className="error-card">
-      <h3 className="error-title serif">{title}</h3>
-      <div className="error-block">
-        <span className="error-lbl">Symptom</span>
-        <p className="error-text">{symptom}</p>
-      </div>
-      <div className="error-block">
-        <span className="error-lbl">Cause</span>
-        <p className="error-text">{cause}</p>
-      </div>
-      <div className="error-block">
-        <span className="error-lbl">Fix</span>
-        <p className="error-text">{fix}</p>
-      </div>
-    </article>
-  );
-}
 
 function LogoMark() {
   return (
@@ -197,13 +174,13 @@ function Nav({ activeKey = "roles" }) {
         </a>
         <nav className="nav-links" aria-label="Primary">
           <a {...linkProps("foundations")} href="Fundamentals.html">Foundations</a>
-          <RolesDropdown active={activeKey === "roles"} />
+          <RolesMenu />
           <a {...linkProps("champions")} href="#">Champions</a>
           <a {...linkProps("macro")} href="#">Macro</a>
           <a {...linkProps("glossary")} href="Glossary.html">Glossary</a>
         </nav>
         <div className="nav-right">
-          <LangSwitcher />
+          <LangMenu />
           {/* Library Button since 2026-08-30; its current (you-are-here) state
               since 2026-09-16: the ask filed at adoption, delivered as the
               library's current prop (lib pin 45ea047). .nav-cta-wrap is
@@ -211,9 +188,7 @@ function Nav({ activeKey = "roles" }) {
           <span className="nav-cta-wrap">
             <LL.Button variant="secondary" href="Quiz.html" current={activeKey === "quiz"}>
               <span>Role quiz</span>
-              <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" strokeWidth="1.4" strokeLinecap="square">
-                <path d="M3 8h10M9 4l4 4-4 4" />
-              </svg>
+              <LL.Icon name="arrow-right" />
             </LL.Button>
           </span>
           <MobileMenu links={mobileLinks} activeKey={activeKey} />
@@ -231,49 +206,19 @@ const LL_ROLES = [
   { name: "Support", href: "Support.html" },
 ];
 
-function RolesDropdown({ active }) {
-  const [open, setOpen] = React.useState(false);
-  const ref = React.useRef(null);
-
-  React.useEffect(() => {
-    if (!open) return;
-    const onDoc = (e) => { if (ref.current && !ref.current.contains(e.target)) setOpen(false); };
-    const onKey = (e) => { if (e.key === "Escape") setOpen(false); };
-    document.addEventListener("mousedown", onDoc);
-    document.addEventListener("keydown", onKey);
-    return () => {
-      document.removeEventListener("mousedown", onDoc);
-      document.removeEventListener("keydown", onKey);
-    };
-  }, [open]);
-
-  const roles = LL_ROLES;
-
+/* The role guides, in the header. The guide being read is the one whose name
+   matches <html data-role>; LL.Menu then marks its button as current too. */
+function RolesMenu() {
+  const here = document.documentElement.dataset.role;
   return (
-    <div className="nav-roles" ref={ref}>
-      <button
-        type="button"
-        className={"nav-link nav-roles-btn" + (active ? " is-active" : "")}
-        aria-haspopup="menu"
-        aria-expanded={open}
-        aria-current={active ? "page" : undefined}
-        onClick={() => setOpen((o) => !o)}
-      >
-        <span>Roles</span>
-        <svg className="nav-roles-caret" viewBox="0 0 20 16" fill="currentColor" aria-hidden="true">
-          <path d="M10 0L20 16H0L10 0Z" />
-        </svg>
-      </button>
-      {open && (
-        <ul className="nav-roles-menu" role="menu">
-          {roles.map((r) => (
-            <li key={r.name} role="none">
-              <a className="nav-roles-item" role="menuitem" href={r.href}>{r.name}</a>
-            </li>
-          ))}
-        </ul>
-      )}
-    </div>
+    <LL.Menu
+      label="Roles"
+      items={LL_ROLES.map((r) => ({
+        label: r.name,
+        href: r.href,
+        current: r.name.toLowerCase() === here,
+      }))}
+    />
   );
 }
 
@@ -328,16 +273,12 @@ function MobileMenu({ links, activeKey }) {
   );
 }
 
-function Breadcrumb({ current }) {
+/* Slot around LL.Breadcrumb: page gutter and distance to the header. Pass the
+   steps after Home; a step without a page of its own has no href. */
+function PageBreadcrumb({ items }) {
   return (
-    <div className="shell">
-      <div className="breadcrumb">
-        <a href="index.html">Home</a>
-        <span className="sep">›</span>
-        <a href="#">Roles</a>
-        <span className="sep">›</span>
-        <span className="current">{current}</span>
-      </div>
+    <div className="shell breadcrumb-slot">
+      <LL.Breadcrumb items={[{ label: "Home", href: "index.html" }, ...items]} />
     </div>
   );
 }
@@ -351,7 +292,7 @@ function Hero({ eyebrow, title, intro, meta = [], sigil }) {
             <div className="label-slot hero-eyebrow"><LL.Eyebrow>{eyebrow}</LL.Eyebrow></div>
             <h1 className="serif">{title}<em>.</em></h1>
             <p className="hero-intro">{intro}</p>
-            <LL.MetaStrip items={meta} />
+            <LL.MetaStrip valueTone="accent" items={meta} />
           </div>
           <div className="hero-sigil-slot">
             <LL.Sigil>{sigil}</LL.Sigil>
@@ -408,136 +349,39 @@ function Footer() {
   );
 }
 
-function LangSwitcher() {
-  const [open, setOpen] = React.useState(false);
+const LL_LANGS = [
+  { value: "FR", label: "Français" },
+  { value: "EN", label: "English" },
+  { value: "ES", label: "Español" },
+  { value: "DE", label: "Deutsch" },
+];
+
+// The choice is local to the page: no translation is wired to it yet.
+function LangMenu() {
   const [lang, setLang] = React.useState("EN");
-  const wrapRef = React.useRef(null);
-  React.useEffect(() => {
-    if (!open) return;
-    const onDoc = (e) => { if (wrapRef.current && !wrapRef.current.contains(e.target)) setOpen(false); };
-    document.addEventListener("mousedown", onDoc);
-    return () => document.removeEventListener("mousedown", onDoc);
-  }, [open]);
-  const langs = ["FR", "EN", "ES", "DE"];
   return (
-    <div className="lang-wrap" ref={wrapRef}>
-      <button
-        className="lang-btn"
-        aria-label="Change language"
-        aria-expanded={open}
-        onClick={() => setOpen((o) => !o)}
-      >
-        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
-          <circle cx="12" cy="12" r="9" />
-          <path d="M3 12h18" />
-          <path d="M12 3c2.5 3 2.5 15 0 18" />
-          <path d="M12 3c-2.5 3-2.5 15 0 18" />
-        </svg>
-        <span className="lang-code mono">{lang}</span>
-        <svg className="lang-chev" viewBox="0 0 10 6" width="9" height="5" fill="currentColor"><path d="M0 0h10L5 6z" /></svg>
-      </button>
-      {open && (
-        <ul className="lang-menu" role="listbox">
-          {langs.map((l) => (
-            <li
-              key={l}
-              role="option"
-              aria-selected={l === lang}
-              className={"lang-item" + (l === lang ? " is-active" : "")}
-              onClick={() => { setLang(l); setOpen(false); }}
-            >
-              <span className="mono">{l}</span>
-              <span className="lang-name">{ {FR:"Français",EN:"English",ES:"Español",DE:"Deutsch"}[l] }</span>
-            </li>
-          ))}
-        </ul>
-      )}
+    <LL.Menu
+      label={`Language: ${lang}`}
+      trigger={<><LL.Icon name="globe" />{lang}</>}
+      align="end"
+      value={lang}
+      onChange={setLang}
+      items={LL_LANGS.map((l) => ({ ...l, hint: l.value }))}
+    />
+  );
+}
+
+/* Fixed slot for LL.Toc: it places the list, the library draws it and follows
+   the scroll. .toc-text is the product's own span inside each label: between
+   1360 and 1479px it becomes a flyout beside the number (styles.css). */
+function TocSidebar({ items = [] }) {
+  return (
+    <div className="toc-slot">
+      <LL.Toc
+        items={items.map((it) => ({ ...it, label: <span className="toc-text">{it.label}</span> }))}
+      />
     </div>
   );
 }
 
-function TocSidebar({ items = [] }) {
-  // `items` must be fully populated and stable at mount: the initial active id
-  // here and the scroll-spy effect's id list are both captured once. In the
-  // engine, app.jsx builds items synchronously from window.ROLE_DATA before
-  // first render and never changes them, so the empty [] effect dep is correct.
-  const [active, setActive] = React.useState(items[0]?.id);
-  const lockRef = React.useRef(false);
-  const NAV_OFFSET = 80;
-  const TRIGGER = NAV_OFFSET + 40;
-
-  React.useEffect(() => {
-    const ids = items.map((i) => i.id);
-    const compute = () => {
-      if (lockRef.current) return;
-      let current = ids[0];
-      for (const id of ids) {
-        const el = document.getElementById(id);
-        if (!el) continue;
-        const top = el.getBoundingClientRect().top;
-        if (top - TRIGGER <= 0.5) current = id;
-        else break;
-      }
-      setActive((prev) => (prev === current ? prev : current));
-    };
-    compute();
-    window.addEventListener("scroll", compute, { passive: true });
-    window.addEventListener("resize", compute);
-    return () => {
-      window.removeEventListener("scroll", compute);
-      window.removeEventListener("resize", compute);
-    };
-  }, []);
-
-  const onClick = (e, id) => {
-    e.preventDefault();
-    const el = document.getElementById(id);
-    if (!el) return;
-    const targetTop = Math.max(
-      0,
-      Math.round(el.getBoundingClientRect().top + window.scrollY - NAV_OFFSET)
-    );
-    setActive(id);
-    lockRef.current = true;
-
-    let stableFrames = 0;
-    let lastY = window.scrollY;
-    let raf = 0;
-    let safety = 0;
-    const release = () => {
-      lockRef.current = false;
-      cancelAnimationFrame(raf);
-      clearTimeout(safety);
-    };
-    const tick = () => {
-      const y = window.scrollY;
-      const atTarget = Math.abs(y - targetTop) < 2;
-      const stopped = y === lastY;
-      lastY = y;
-      stableFrames = stopped ? stableFrames + 1 : 0;
-      if (atTarget && stableFrames >= 4) { release(); return; }
-      raf = requestAnimationFrame(tick);
-    };
-    safety = setTimeout(release, 1500);
-    window.scrollTo({ top: targetTop, behavior: "smooth" });
-    raf = requestAnimationFrame(tick);
-  };
-
-  return (
-    <aside className="toc" aria-label="Contents">
-      <div className="toc-label mono">Contents</div>
-      <ol className="toc-list">
-        {items.map((it) => (
-          <li key={it.id} className={"toc-item" + (active === it.id ? " is-active" : "")}>
-            <a href={"#" + it.id} className="toc-link" onClick={(e) => onClick(e, it.id)}>
-              <span className="toc-num mono">{it.num}</span>
-              <span className="toc-text">{it.label}</span>
-            </a>
-          </li>
-        ))}
-      </ol>
-    </aside>
-  );
-}
-
-Object.assign(window, { LogoMark, Nav, Breadcrumb, Hero, Footer, LangSwitcher, TocSidebar, Gloss, ErrorCard, ErrorBoundary, LL_TIERS, LL_GLOSSARY, DDRAGON_VER, LL_PATCH });
+Object.assign(window, { LogoMark, Nav, PageBreadcrumb, Hero, Footer, RolesMenu, LangMenu, TocSidebar, Gloss, ErrorBoundary, LL_TIERS, LL_GLOSSARY, DDRAGON_VER, LL_PATCH });

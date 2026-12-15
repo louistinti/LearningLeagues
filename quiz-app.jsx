@@ -14,18 +14,6 @@ function qzSave(patch) {
 const QZ_LETTERS = ["A", "B", "C", "D"];
 const QZ_TOTAL = QUIZ_QUESTIONS.length;
 
-function QuizBreadcrumb() {
-  return (
-    <div className="shell">
-      <div className="breadcrumb">
-        <a href="index.html">Home</a>
-        <span className="sep">›</span>
-        <span className="current">Role quiz</span>
-      </div>
-    </div>
-  );
-}
-
 function QzIntro({ onStart }) {
   return (
     <div className="qz-intro">
@@ -234,7 +222,7 @@ function QuizApp() {
     <>
       <Nav activeKey="quiz" />
       <div className="qz-main" data-screen-label={screen === "q" ? `Question ${index + 1}` : screen === "result" ? "Result" : "Quiz intro"}>
-        <QuizBreadcrumb />
+        <PageBreadcrumb items={[{ label: "Role quiz" }]} />
         <div className="shell qz-stage">
           <div key={screenKey} className={"qz-screen" + (leaving ? " is-leaving" : "")}>
             {screen === "intro" && <QzIntro onStart={start} />}

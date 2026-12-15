@@ -27,23 +27,11 @@
 <script type="text/babel" src="fundamentals-graph.jsx"></script>
 <script type="text/babel">
 
-function FundBreadcrumb() {
-  return (
-    <div className="shell">
-      <div className="breadcrumb">
-        <a href="index.html">Home</a>
-        <span className="sep">›</span>
-        <span className="current">Foundations</span>
-      </div>
-    </div>
-  );
-}
-
 function FundamentalsApp() {
   return (
     <>
       <Nav activeKey="foundations" />
-      <FundBreadcrumb />
+      <PageBreadcrumb items={[{ label: "Foundations" }]} />
       <FundIntro />
       <PrimaryCards />
       <MasterTreeSection />
