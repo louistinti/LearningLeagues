@@ -55,7 +55,12 @@ function DSNav({ tab, setTab }) {
           ))}
         </nav>
         <div className="nav-right">
-          <a className="nav-cta" href="index.html">← Back to site</a>
+          <span className="nav-cta-wrap">
+            <LL.Button variant="secondary" href="index.html">
+              <LL.Icon name="arrow-left" />
+              <span>Back to site</span>
+            </LL.Button>
+          </span>
         </div>
       </div>
     </div>
@@ -158,29 +163,4 @@ function DSSection({ num, title, lede, children }) {
   );
 }
 
-function DSBlock({ label, title, children }) {
-  return (
-    <div className="ds-block">
-      <header className="ds-block-head">
-        {label && <span className="ds-block-label mono">{label}</span>}
-        {title && <h3 className="ds-block-title">{title}</h3>}
-      </header>
-      <div className="ds-block-body">{children}</div>
-    </div>
-  );
-}
-
-function Token({ name, value, swatch, children }) {
-  return (
-    <div className="ds-token">
-      {swatch}
-      <div className="ds-token-meta">
-        <span className="ds-token-name mono">{name}</span>
-        {value && <span className="ds-token-value mono">{value}</span>}
-        {children && <span className="ds-token-desc">{children}</span>}
-      </div>
-    </div>
-  );
-}
-
-Object.assign(window, { DSApp, DSNav, DSHero, DSTabRail, DSSection, DSBlock, Token });
+Object.assign(window, { DSApp, DSNav, DSHero, DSTabRail, DSSection });

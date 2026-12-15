@@ -3,31 +3,31 @@
 function Components() {
   return (
     <React.Fragment>
-      <DSSection num="01" title="Buttons" lede="Two-tier system: amber primary with corner brackets, ghost secondary. All-caps mono labels at 12px, 0.14em tracking. Never rounded.">
+      <DSSection num="01" title="Buttons" lede="Two-tier system: amber primary with corner brackets, ghost secondary. All-caps mono labels at 12px, 0.14em tracking. Never rounded. Rendered by the library's <LL.Button> and <LL.ArrowLink>.">
         <ButtonsShowcase />
       </DSSection>
 
-      <DSSection num="02" title="Inputs" lede="Single-line bordered inputs, sharp corners, mono labels above. Focus state lights up the border in amber.">
+      <DSSection num="02" title="Inputs" lede="Single-line bordered inputs, sharp corners, mono labels above. Focus state lights up the border in amber. Rendered by the library's <LL.TextField>, <LL.SelectField>, <LL.Checkbox> and <LL.Switch>.">
         <InputsShowcase />
       </DSSection>
 
-      <DSSection num="03" title="Tags & pills" lede="Inline metadata. The bare mono label is the library's <LL.Eyebrow tone='dim|accent'>. Never restate its recipe in CSS, never put it inside a heading. Pills and chips add a 1px border or a tinted bg.">
+      <DSSection num="03" title="Tags & pills" lede="Inline metadata. The bare mono label is the library's <LL.Eyebrow tone='dim|accent'>. Never restate its recipe in CSS, never put it inside a heading. Pills and chips add a 1px border or a tinted bg: they are the library's <LL.Badge>.">
         <TagsShowcase />
       </DSSection>
 
-      <DSSection num="04" title="Tab bar / segmented" lede="Sectioned tabs with active underline in amber. Used for archetype switching, lesson chapter nav.">
+      <DSSection num="04" title="Tab bar / segmented" lede="Sectioned tabs with active underline in amber. Used for archetype switching, lesson chapter nav. Rendered by the library's <LL.Tabs>.">
         <TabsShowcase />
       </DSSection>
 
-      <DSSection num="05" title="Cards" lede="The atomic surface. Lesson, league, leaderboard rows all derive from the corner-bracketed card.">
+      <DSSection num="05" title="Cards" lede="The atomic surface. Lesson, league, leaderboard rows all derive from the corner-bracketed card. Rendered by the library's <LL.Card> and <LL.TierBadge>.">
         <CardsShowcase />
       </DSSection>
 
-      <DSSection num="06" title="Charts & progress" lede="Numeric storytelling. Slim bars, dashed gridlines, mono axis labels. No area fills, no shadows.">
+      <DSSection num="06" title="Charts & progress" lede="Numeric storytelling. Slim bars, dashed gridlines, mono axis labels. No area fills, no shadows. Rendered by the library's <LL.ProgressBar>, <LL.Stat>, <LL.BarChart> and <LL.LineChart>.">
         <ChartsShowcase />
       </DSSection>
 
-      <DSSection num="07" title="Gloss" lede="Inline annotation for LoL terms on first mention. Dotted underline + native tooltip. Sourced from LL_GLOSSARY (components.jsx). Never inline ad-hoc.">
+      <DSSection num="07" title="Gloss" lede="Inline annotation for LoL terms on first mention. Dotted underline that opens a small bubble, by mouse, keyboard or touch. <Gloss term=''> takes its text from LL_GLOSSARY (components.jsx) and renders the library's <LL.Gloss>. Never inline ad-hoc.">
         <GlossShowcase />
       </DSSection>
 
@@ -35,15 +35,15 @@ function Components() {
         <CalloutShowcase />
       </DSSection>
 
-      <DSSection num="09" title="ErrorCard" lede="Symptom / Cause / Fix triad. The §06 'mistakes' template lifted into <ErrorCard title symptom cause fix />. Every future role guide reuses this verbatim.">
+      <DSSection num="09" title="ErrorCard" lede="Symptom / Cause / Fix triad. The §06 'mistakes' template is the library's <LL.ErrorCard num title symptom cause fix />. Every future role guide reuses this verbatim.">
         <ErrorCardShowcase />
       </DSSection>
 
-      <DSSection num="10" title="Breadcrumb" lede="Page-context indicator. Home › Roles › <current>. One per role page, above the hero.">
+      <DSSection num="10" title="Breadcrumb" lede="Page-context indicator. Home › Roles › <current>. One per role page, above the hero. Rendered by the library's <LL.Breadcrumb>.">
         <BreadcrumbShowcase />
       </DSSection>
 
-      <DSSection num="11" title="TOC sidebar" lede="Long-page chapter index. Fixed-position vertical list, active item bolded, click scrolls smoothly to anchor.">
+      <DSSection num="11" title="TOC sidebar" lede="Long-page chapter index. Fixed-position vertical list, active item in the accent, click scrolls smoothly to anchor. Rendered by the library's <LL.Toc>; the page keeps its fixed slot.">
         <TocShowcase />
       </DSSection>
     </React.Fragment>
@@ -52,7 +52,7 @@ function Components() {
 
 function GlossShowcase() {
   return (
-    <div className="ds-comp-grid ds-comp-grid--inputs">
+    <div className="ds-comp-grid">
       <DemoCell label="Inline in a sentence">
         <p style={{ margin: 0, fontSize: 15, color: "var(--fg-dim)", lineHeight: 1.55 }}>
           Leave <Gloss term="CS" /> to the ADC. Place your first <Gloss term="trinket" /> at 1:25,
@@ -78,26 +78,22 @@ function GlossShowcase() {
 
 function ButtonsShowcase() {
   {/* Buttons live in LearningLeagues-Lib since 2026-08-30: the library docs
-      are the single source (variants, forced states, props, guidelines).
-      Only the product-side one-offs (nav CTA, skill link) stay showcased. */}
+      are the single source (variants, forced states, props, guidelines). */}
   return (
     <div className="ds-comp-grid">
-      <DemoCell label="Primary · from the library">
-        <LL.Button>Quiz rôle →</LL.Button>
+      <DemoCell label="Primary">
+        <LL.Button>Quiz rôle <LL.Icon name="arrow-right" /></LL.Button>
       </DemoCell>
-      <DemoCell label="Secondary · from the library">
+      <DemoCell label="Secondary · nav CTA">
         <LL.Button variant="secondary">Voir la map</LL.Button>
       </DemoCell>
+      <DemoCell label="Arrow link">
+        <LL.ArrowLink href="#">Lire la suite</LL.ArrowLink>
+      </DemoCell>
       <DemoCell label="Full documentation">
-        <a className="skill-link" href="https://louistinti.github.io/LearningLeagues-Lib/components/button.html">
-          Button: états, props, guidelines →
-        </a>
-      </DemoCell>
-      <DemoCell label="Nav CTA">
-        <button className="nav-cta">Quiz rôle →</button>
-      </DemoCell>
-      <DemoCell label="Skill link">
-        <a className="skill-link" href="#">Lire la suite →</a>
+        <LL.ArrowLink external href="https://louistinti.github.io/LearningLeagues-Lib/components/button.html">
+          Button: états, props, guidelines
+        </LL.ArrowLink>
       </DemoCell>
     </div>
   );
@@ -105,49 +101,36 @@ function ButtonsShowcase() {
 
 function InputsShowcase() {
   return (
-    <div className="ds-comp-grid ds-comp-grid--inputs">
+    <div className="ds-comp-grid">
       <DemoCell label="Text input">
-        <label className="ds-input">
-          <span className="ds-input-label mono">Pseudo invocateur</span>
-          <input type="text" defaultValue="HextechMain" />
-        </label>
+        <div className="ds-field"><LL.TextField label="Pseudo invocateur" defaultValue="HextechMain" autoComplete="off" /></div>
       </DemoCell>
-      <DemoCell label="Focus state">
-        <label className="ds-input ds-input--focus">
-          <span className="ds-input-label mono">Région</span>
-          <input type="text" defaultValue="EUW" />
-        </label>
+      <DemoCell label="Focus state · click or Tab into it">
+        <div className="ds-field"><LL.TextField label="Région" defaultValue="EUW" autoComplete="off" /></div>
       </DemoCell>
       <DemoCell label="Select">
-        <label className="ds-input">
-          <span className="ds-input-label mono">Rôle principal</span>
-          <select defaultValue="support">
-            <option value="top">Top</option>
-            <option value="jungle">Jungle</option>
-            <option value="mid">Mid</option>
-            <option value="adc">ADC</option>
-            <option value="support">Support</option>
-          </select>
-        </label>
+        <div className="ds-field">
+          <LL.SelectField
+            label="Rôle principal"
+            defaultValue="support"
+            options={[
+              { value: "top", label: "Top" },
+              { value: "jungle", label: "Jungle" },
+              { value: "mid", label: "Mid" },
+              { value: "adc", label: "ADC" },
+              { value: "support", label: "Support" },
+            ]}
+          />
+        </div>
       </DemoCell>
       <DemoCell label="Search">
-        <label className="ds-input ds-input--search">
-          <span className="ds-input-label mono">Chercher un champion</span>
-          <input type="text" placeholder="Lulu, Thresh, Nautilus..." />
-          <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" strokeWidth="1.4"><circle cx="11" cy="11" r="6"/><line x1="20" y1="20" x2="16" y2="16"/></svg>
-        </label>
+        <div className="ds-field"><LL.TextField label="Chercher un champion" type="search" placeholder="Lulu, Thresh, Nautilus..." /></div>
       </DemoCell>
       <DemoCell label="Checkbox">
-        <label className="ds-check">
-          <span className="ds-check-box ds-check-box--on"></span>
-          <span>Garder mes wards à jour</span>
-        </label>
+        <LL.Checkbox label="Garder mes wards à jour" defaultChecked />
       </DemoCell>
       <DemoCell label="Toggle">
-        <label className="ds-toggle ds-toggle--on">
-          <span className="ds-toggle-track"><span className="ds-toggle-thumb"></span></span>
-          <span>Mode compétition</span>
-        </label>
+        <LL.Switch label="Mode compétition" defaultChecked />
       </DemoCell>
     </div>
   );
@@ -159,75 +142,55 @@ function TagsShowcase() {
       {/* The Key concept / Pro tip / Trap tags are the library Callout's own chrome: see section 08. */}
       <LL.Eyebrow>Dim label</LL.Eyebrow>
       <LL.Eyebrow tone="accent">Accent label</LL.Eyebrow>
-      <span className="pill pill--easy">EASY</span>
-      <span className="pill pill--playable">PLAYABLE</span>
-      <span className="pill pill--hard">HARD</span>
-      <span className="ds-chip">PATCH 26.X</span>
-      <span className="ds-chip ds-chip--accent">EUW</span>
-      <span className="ds-chip ds-chip--win">WIN</span>
-      <span className="ds-chip ds-chip--loss">LOSS</span>
+      <LL.Badge tone="success">Easy</LL.Badge>
+      <LL.Badge tone="warn">Playable</LL.Badge>
+      <LL.Badge tone="danger">Hard</LL.Badge>
+      <LL.Badge>Patch 26.X</LL.Badge>
+      <LL.Badge tone="accent">EUW</LL.Badge>
+      <LL.Badge tone="success" variant="soft">Win</LL.Badge>
+      <LL.Badge tone="danger" variant="soft">Loss</LL.Badge>
     </div>
   );
 }
 
 function TabsShowcase() {
-  const [tab, setTab] = React.useState("enchanteur");
   return (
-    <div className="archetype-switch ds-tabs-demo">
-      {[
-        { id: "enchanteur", label: "Enchanteur", tag: "01" },
-        { id: "engage",     label: "Engage",     tag: "02" },
-        { id: "poke",       label: "Poke",       tag: "03" },
-      ].map(t => (
-        <button
-          key={t.id}
-          className={"archetype-tab" + (tab === t.id ? " is-active" : "")}
-          onClick={() => setTab(t.id)}
-        >
-          <LL.Eyebrow tone={tab === t.id ? "accent" : "dim"}>{t.tag}</LL.Eyebrow>
-          <span className="label">{t.label}</span>
-        </button>
-      ))}
-    </div>
+    <LL.Tabs
+      label="Archetype"
+      items={[
+        { id: "enchanteur", tag: "01", label: "Enchanteur", panel: "Aery · Guardian · Glacial Augment" },
+        { id: "engage",     tag: "02", label: "Engage",     panel: "Aftershock · Grasp of the Undying" },
+        { id: "poke",       tag: "03", label: "Poke",       panel: "Arcane Comet · Summon Aery" },
+      ]}
+    />
   );
 }
 
 function CardsShowcase() {
   return (
     <div className="ds-cards-grid">
-      <article className="phase-card ds-card-demo">
-        <header className="phase-hd">
-          <h4 className="phase-title">Lesson card</h4>
-          <span className="phase-timer">~12 min</span>
-        </header>
+      <LL.Card corners="pair" title="Lesson card" meta="~12 min">
         <ol className="phase-list">
-          <li><span>Vision control & ward placement basics</span></li>
-          <li><span>Roaming triggers and timing windows</span></li>
-          <li><span>Setting up your ADC for trades</span></li>
+          <li>Vision control & ward placement basics</li>
+          <li>Roaming triggers and timing windows</li>
+          <li>Setting up your ADC for trades</li>
         </ol>
-      </article>
+      </LL.Card>
 
-      <article className="skill ds-card-demo">
-        <span className="skill-num mono">SKILL · 02</span>
-        <h4 className="skill-title">Lecture de la map</h4>
-        <p className="skill-desc">Apprends à lire les positions des 5 ennemis sans regarder la map directement.</p>
-        <a className="skill-link" href="#">Lire la suite →</a>
-      </article>
+      <LL.Card
+        corners="pair"
+        eyebrow="Skill · 02"
+        title="Lecture de la map"
+        footer={<LL.ArrowLink href="#">Lire la suite</LL.ArrowLink>}
+      >
+        Apprends à lire les positions des 5 ennemis sans regarder la map directement.
+      </LL.Card>
 
-      <article className="ds-rank-card">
-        <div className="ds-rank-icon" data-tier="gold">
-          <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" strokeWidth="1.2">
-            <polygon points="24,4 42,14 42,34 24,44 6,34 6,14"/>
-            <polygon points="24,12 36,18 36,30 24,36 12,30 12,18"/>
-            <circle cx="24" cy="24" r="3" fill="currentColor"/>
-          </svg>
+      <LL.Card corners="pair" eyebrow="Current tier" meta="+12 last game">
+        <div className="ds-tier-slot">
+          <LL.TierBadge tier="gold" division="IV" lp={68} size="lg" />
         </div>
-        <div className="ds-rank-meta">
-          <span className="mono ds-rank-label">CURRENT TIER</span>
-          <h4>Gold IV</h4>
-          <p className="mono">68 LP · +12 last game</p>
-        </div>
-      </article>
+      </LL.Card>
     </div>
   );
 }
@@ -235,92 +198,41 @@ function CardsShowcase() {
 function ChartsShowcase() {
   return (
     <div className="ds-charts-grid">
-      <DSBlock label="PROGRESS · BAR" title="XP rail">
+      <LL.Card eyebrow="Progress · bar" title="XP rail">
         <div className="ds-progress-demo">
-          <div className="progress-bar-slot">
-            <LL.ProgressBar value={620} max={1000} valueText="620 of 1000 XP" label="XP rail" />
-          </div>
+          <LL.ProgressBar value={620} max={1000} valueText="620 of 1000 XP" label="XP rail" />
           <div className="ds-progress-meta">
             <span className="mono">LVL 14</span>
             <span className="mono">620 / 1000 XP</span>
           </div>
         </div>
-      </DSBlock>
+      </LL.Card>
 
-      <DSBlock label="STAT · NUMERIC" title="Win-rate stat">
-        <div className="ds-stat-demo">
-          <span className="ds-stat-num">62<em>%</em></span>
-          <span className="ds-stat-delta">+4.2 vs patch 26.W</span>
-          <span className="mono ds-stat-label">WIN RATE · LAST 30 GAMES</span>
-        </div>
-      </DSBlock>
+      <LL.Card eyebrow="Stat · numeric" title="Win-rate stat">
+        <LL.Stat size="lg" label="Win rate · last 30 games" value="62" unit="%" note="+4.2 vs patch 26.W" trend="up" />
+      </LL.Card>
 
-      <DSBlock label="CHART · BAR" title="KDA per role">
-        <BarChart />
-      </DSBlock>
+      <LL.Card eyebrow="Chart · bar" title="KDA per role">
+        <LL.BarChart
+          label="KDA per role"
+          data={[
+            { label: "Top", value: 4.5 },
+            { label: "Jng", value: 6.2 },
+            { label: "Mid", value: 5.1 },
+            { label: "ADC", value: 7.8 },
+            { label: "Sup", value: 9.2 },
+          ]}
+        />
+      </LL.Card>
 
-      <DSBlock label="CHART · LINE" title="LP trajectory">
-        <LineChart />
-      </DSBlock>
-    </div>
-  );
-}
-
-function BarChart() {
-  const data = [
-    { label: "TOP",  v: 0.45 },
-    { label: "JNG",  v: 0.62 },
-    { label: "MID",  v: 0.51 },
-    { label: "ADC",  v: 0.78 },
-    { label: "SUP",  v: 0.92 },
-  ];
-  return (
-    <div className="ds-bar-chart">
-      <div className="ds-bar-chart-grid">
-        {[0, 0.25, 0.5, 0.75, 1].map(g => (
-          <div key={g} className="ds-bar-gridline" style={{ bottom: (g * 100) + "%" }}>
-            <span className="mono">{Math.round(g*10)}</span>
-          </div>
-        ))}
-        {data.map(d => (
-          <div key={d.label} className="ds-bar-col">
-            <div className="ds-bar-fill" style={{ height: (d.v * 100) + "%" }}>
-              <span className="ds-bar-cap"></span>
-            </div>
-            <span className="ds-bar-label mono">{d.label}</span>
-          </div>
-        ))}
-      </div>
-    </div>
-  );
-}
-
-function LineChart() {
-  const points = [20, 35, 28, 42, 38, 55, 48, 62, 70];
-  const w = 280, h = 120;
-  const max = 80, min = 0;
-  const path = points.map((p, i) => {
-    const x = (i / (points.length - 1)) * w;
-    const y = h - ((p - min) / (max - min)) * h;
-    return `${i === 0 ? "M" : "L"} ${x.toFixed(1)} ${y.toFixed(1)}`;
-  }).join(" ");
-  return (
-    <div className="ds-line-chart">
-      <svg viewBox={`0 0 ${w} ${h+20}`} preserveAspectRatio="none">
-        {[0, 0.5, 1].map(g => (
-          <line key={g} x1="0" x2={w} y1={h - g*h} y2={h - g*h}
-            stroke="var(--rule)" strokeDasharray="2 4"/>
-        ))}
-        <path d={path} fill="none" stroke="var(--accent)" strokeWidth="1.5"/>
-        {points.map((p, i) => {
-          const x = (i / (points.length - 1)) * w;
-          const y = h - ((p - min) / (max - min)) * h;
-          return <circle key={i} cx={x} cy={y} r="2.5" fill="var(--bg)" stroke="var(--accent)" strokeWidth="1.2"/>;
-        })}
-      </svg>
-      <div className="ds-line-axis">
-        <span className="mono">M1</span><span className="mono">M5</span><span className="mono">M9</span>
-      </div>
+      <LL.Card eyebrow="Chart · line" title="LP trajectory">
+        <LL.LineChart
+          label="LP trajectory over nine matches"
+          min={0}
+          max={80}
+          data={[20, 35, 28, 42, 38, 55, 48, 62, 70].map((value, i) => ({ label: `M${i + 1}`, value }))}
+        />
+      </LL.Card>
     </div>
   );
 }
@@ -366,9 +278,9 @@ function ErrorCardShowcase() {
     },
   ];
   return (
-    <div className="errors-grid" style={{ gridTemplateColumns: "1fr 1fr" }}>
+    <div className="callout-grid">
       {sample.map((e, i) => (
-        <ErrorCard key={i} title={e.title} symptom={e.s} cause={e.c} fix={e.f} />
+        <LL.ErrorCard key={i} num={String(i + 1).padStart(2, "0")} title={e.title} symptom={e.s} cause={e.c} fix={e.f} />
       ))}
     </div>
   );
@@ -376,39 +288,28 @@ function ErrorCardShowcase() {
 
 function BreadcrumbShowcase() {
   return (
-    <div style={{ background: "var(--surface)", border: "1px solid var(--border)", padding: "calc(var(--s) * 3)" }}>
-      <Breadcrumb />
+    <div className="ds-frame">
+      <LL.Breadcrumb items={[{ label: "Home", href: "index.html" }, { label: "Roles" }, { label: "Support" }]} />
     </div>
   );
 }
 
+// A static specimen: its sections are not on this page, so the clicks go nowhere.
 function TocShowcase() {
-  // The real TocSidebar is fixed-position; here we render a static visual proxy
-  // so users see the styling without it floating off-screen.
-  const items = [
-    { id: "s01", num: "01", label: "Phases", active: false },
-    { id: "s02", num: "02", label: "Map", active: false },
-    { id: "s03", num: "03", label: "Skills", active: true },
-    { id: "s04", num: "04", label: "Triangle", active: false },
-    { id: "s05", num: "05", label: "Level 2 prio", active: false },
-  ];
   return (
-    <div style={{ background: "var(--surface)", border: "1px solid var(--border)", padding: "calc(var(--s) * 3)", maxWidth: 280 }}>
-      <aside className="toc" style={{ position: "static", transform: "none", width: "100%" }} aria-label="Contents (DS preview)">
-        <div className="toc-label mono">Contents</div>
-        <ol className="toc-list">
-          {items.map((it) => (
-            <li key={it.id} className={"toc-item" + (it.active ? " is-active" : "")}>
-              <a href={"#" + it.id} className="toc-link" onClick={(e) => e.preventDefault()}>
-                <span className="toc-num mono">{it.num}</span>
-                <span className="toc-text">{it.label}</span>
-              </a>
-            </li>
-          ))}
-        </ol>
-      </aside>
+    <div className="ds-frame ds-frame--narrow" onClick={(e) => e.preventDefault()}>
+      <LL.Toc
+        activeId="s03"
+        items={[
+          { id: "s01", num: "01", label: "Phases" },
+          { id: "s02", num: "02", label: "Map" },
+          { id: "s03", num: "03", label: "Skills" },
+          { id: "s04", num: "04", label: "Triangle" },
+          { id: "s05", num: "05", label: "Level 2 prio" },
+        ]}
+      />
     </div>
   );
 }
 
-Object.assign(window, { Components, ButtonsShowcase, InputsShowcase, TagsShowcase, TabsShowcase, CardsShowcase, ChartsShowcase, BarChart, LineChart, DemoCell, CalloutShowcase, ErrorCardShowcase, BreadcrumbShowcase, TocShowcase });
+Object.assign(window, { Components, ButtonsShowcase, InputsShowcase, TagsShowcase, TabsShowcase, CardsShowcase, ChartsShowcase, DemoCell, CalloutShowcase, ErrorCardShowcase, BreadcrumbShowcase, TocShowcase });

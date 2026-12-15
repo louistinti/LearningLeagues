@@ -103,7 +103,7 @@ function Foundations() {
       <DSSection
         num="06"
         title="Iconography"
-        lede="Stroke-only line work, 1px–1.2px weight, 24px grid. Inspired by Hextech runes: angular, hexagonal, never pillowy."
+        lede="Stroke-only line work, 1px–1.2px weight, 24px grid. Inspired by Hextech runes: angular, hexagonal, never pillowy. Rendered by the library's <LL.Icon>."
       >
         <IconGrid />
       </DSSection>
@@ -272,26 +272,13 @@ function BordersAndCorners() {
 }
 
 function IconGrid() {
-  const icons = [
-    { name: "hex",     svg: <polygon points="12,2 21,7 21,17 12,22 3,17 3,7"/> },
-    { name: "shield",  svg: <path d="M12 2 L20 5 L20 12 C20 17 16 21 12 22 C8 21 4 17 4 12 L4 5 Z"/> },
-    { name: "eye",     svg: <React.Fragment><path d="M2 12 C 5 6 9 4 12 4 C 15 4 19 6 22 12 C 19 18 15 20 12 20 C 9 20 5 18 2 12 Z"/><circle cx="12" cy="12" r="3"/></React.Fragment> },
-    { name: "ward",    svg: <React.Fragment><path d="M12 2 L20 8 L20 16 L12 22 L4 16 L4 8 Z"/><circle cx="12" cy="12" r="2.5"/></React.Fragment> },
-    { name: "sword",   svg: <path d="M14 4 L20 4 L20 10 L8 22 L4 22 L4 18 Z"/> },
-    { name: "crown",   svg: <path d="M2 8 L7 14 L12 6 L17 14 L22 8 L20 20 L4 20 Z"/> },
-    { name: "compass", svg: <React.Fragment><circle cx="12" cy="12" r="9"/><polygon points="12,5 14,12 12,19 10,12" fill="currentColor" stroke="none"/></React.Fragment> },
-    { name: "spark",   svg: <path d="M12 2 L13.5 10.5 L22 12 L13.5 13.5 L12 22 L10.5 13.5 L2 12 L10.5 10.5 Z"/> },
-    { name: "arrow",   svg: <React.Fragment><line x1="4" y1="12" x2="20" y2="12"/><polyline points="14,6 20,12 14,18"/></React.Fragment> },
-    { name: "dot",     svg: <React.Fragment><circle cx="12" cy="12" r="2.5" fill="currentColor" stroke="none"/><circle cx="12" cy="12" r="9" opacity="0.4"/></React.Fragment> },
-  ];
+  const icons = ["hex", "shield", "eye", "ward", "sword", "crown", "compass", "spark", "arrow-right", "dot"];
   return (
     <div className="ds-icons">
-      {icons.map(i => (
-        <div key={i.name} className="ds-icon-cell">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.2" strokeLinejoin="round" strokeLinecap="round">
-            {i.svg}
-          </svg>
-          <span className="mono">{i.name}</span>
+      {icons.map(name => (
+        <div key={name} className="ds-icon-cell">
+          <LL.Icon name={name} size="lg" />
+          <span className="mono">{name}</span>
         </div>
       ))}
     </div>
