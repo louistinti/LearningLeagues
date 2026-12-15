@@ -192,9 +192,9 @@ function DrawerBody({ id, onPick, onClose }) {
   const ins = FUND_NODES.filter((m) => m.connects && m.connects.includes(id));
   return (
     <>
-      <button className="ft-close" style={{ position: "absolute", top: 14, right: 14 }} onClick={onClose} aria-label="Close">
-        <svg viewBox="0 0 16 16" width="15" height="15" fill="none" stroke="currentColor" strokeWidth="1.4"><path d="M3 3l10 10M13 3L3 13" /></svg>
-      </button>
+      <div className="ft-drawer-close">
+        <LL.IconButton icon="close" label="Close" onClick={onClose} />
+      </div>
       <div className="ft-drawer-tier">{n.tier === "primary" ? "Primary skill" : n.toolkit ? "Toolkit · stands alone" : "Secondary skill"}</div>
       <div className="ft-drawer-title serif">{n.name}</div>
       <p className="ft-drawer-lede">{n.lede}</p>

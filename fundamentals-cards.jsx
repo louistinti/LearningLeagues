@@ -1,4 +1,4 @@
-// fundamentals-cards.jsx: intro, section 01 primary cards, in-card radial overlay.
+// fundamentals-cards.jsx: intro, section 01 primary cards, in-card radial tree.
 // Depends on fundamentals-data.jsx (FUND_NODES, FUND_BY_ID) and components.jsx.
 
 // ── Intro ───────────────────────────────────────────────────────────────────
@@ -79,45 +79,57 @@ function PrimaryCards() {
 
         <div className="ft-cards">
           {primaries.map((n, i) => (
-            <button key={n.id} className="ft-card" onClick={() => setOpenId(n.id)}>
-              <span className="ft-card-corners"><span></span><span></span><span></span><span></span></span>
-              <div className="ft-card-top">
-                <span className="ft-card-num">{String(i + 1).padStart(2, "0")}</span>
-                <span className="ft-card-tier">Primary · {n.connects.length} links</span>
-              </div>
-              <div className="ft-card-name serif">{n.name}</div>
-              <div className="ft-card-lede">{n.lede}</div>
-              <div className="ft-card-foot">
-                <span className="ft-card-links">
-                  <b>Feeds</b> {n.connects.map((c) => FUND_BY_ID[c].name).slice(0, 2).join(", ")}
-                  {n.connects.length > 2 ? " +" + (n.connects.length - 2) : ""}
-                </span>
-                <span className="ft-card-cta">Open tree <span className="arw">→</span></span>
-              </div>
-            </button>
+            <LL.Card
+              key={n.id}
+              eyebrow={String(i + 1).padStart(2, "0")}
+              meta={`Primary · ${n.connects.length} links`}
+              title={n.name}
+              onClick={() => setOpenId(n.id)}
+              footer={
+                <>
+                  <span className="ft-card-links">
+                    <span className="ft-card-feeds">Feeds</span> {n.connects.map((c) => FUND_BY_ID[c].name).slice(0, 2).join(", ")}
+                    {n.connects.length > 2 ? " +" + (n.connects.length - 2) : ""}
+                  </span>
+                  <span className="ft-card-cta">Open tree <LL.Icon name="arrow-right" size="sm" /></span>
+                </>
+              }
+            >
+              {n.lede}
+            </LL.Card>
           ))}
         </div>
       </div>
 
-      {openId && <InCardOverlay rootId={openId} onClose={() => setOpenId(null)} />}
+      {openId && <InCardDialog rootId={openId} onClose={() => setOpenId(null)} />}
     </section>
   );
 }
 
-// ── In-card radial overlay ──────────────────────────────────────────────────
-function InCardOverlay({ rootId, onClose }) {
+// ── In-card radial tree, in a dialog ────────────────────────────────────────
+// A node of the radial tree: a press, Enter or Space shows its skill.
+function InCardNode({ x, y, r, name, center, active, onSelect }) {
+  const text = shortName(name);
+  return (
+    <g
+      className={"ft-incard-node" + (center ? " is-center" : "") + (active ? " is-active" : "")}
+      role="button"
+      tabIndex={0}
+      aria-label={name}
+      aria-pressed={active}
+      onClick={onSelect}
+      onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); onSelect(); } }}
+    >
+      <circle className="dot" cx={x} cy={y} r={r} />
+      <text className="lbl" x={x} y={y} dominantBaseline="central" style={{ fontSize: labelFont(text, r) }}>{text}</text>
+    </g>
+  );
+}
+
+function InCardDialog({ rootId, onClose }) {
   const root = FUND_BY_ID[rootId];
   const [selId, setSelId] = React.useState(rootId);
   const sel = FUND_BY_ID[selId];
-
-  // Esc to close + lock body scroll while open.
-  React.useEffect(() => {
-    const onKey = (e) => { if (e.key === "Escape") onClose(); };
-    document.addEventListener("keydown", onKey);
-    const prev = document.body.style.overflow;
-    document.body.style.overflow = "hidden";
-    return () => { document.removeEventListener("keydown", onKey); document.body.style.overflow = prev; };
-  }, [onClose]);
 
   // Radial geometry: root at centre, connected nodes on a ring.
   const cx = 200, cy = 200, R = 134, CENTER_R = 52, LEAF_R = 48;
@@ -129,68 +141,47 @@ function InCardOverlay({ rootId, onClose }) {
   const selConnects = (sel.connects || []).filter((c) => FUND_BY_ID[c]);
 
   return (
-    <div className="ft-overlay" onClick={onClose}>
-      <div className="ft-overlay-panel" onClick={(e) => e.stopPropagation()}>
-        <button className="ft-close" onClick={onClose} aria-label="Close">
-          <svg viewBox="0 0 16 16" width="15" height="15" fill="none" stroke="currentColor" strokeWidth="1.4"><path d="M3 3l10 10M13 3L3 13" /></svg>
-        </button>
+    <LL.Dialog
+      open
+      onClose={onClose}
+      eyebrow={
+        (sel.tier === "primary" ? "Primary skill" : "Connected skill") +
+        (selId !== rootId ? " · via " + root.name : "")
+      }
+      title={sel.name}
+    >
+      <p>{sel.lede}</p>
 
-        <div className="ft-overlay-viz">
-          <svg className="ft-incard-svg" viewBox="0 0 400 400">
-            {kids.map((k) => (
-              <line key={"e" + k.id} className={"ft-incard-edge" + (selId === k.id || selId === rootId ? " is-active" : "")} x1={cx} y1={cy} x2={k.x} y2={k.y} />
-            ))}
-            {/* centre */}
-            <g className={"ft-incard-node is-center" + (selId === rootId ? " is-active" : "")} onClick={() => setSelId(rootId)}>
-              <circle className="dot" cx={cx} cy={cy} r={CENTER_R} />
-              {(() => { const t = shortName(root.name); return (
-                <text className="lbl" x={cx} y={cy} dominantBaseline="central" style={{ fontSize: labelFont(t, CENTER_R) }}>{t}</text>
-              ); })()}
-            </g>
-            {kids.map((k) => {
-              const t = shortName(FUND_BY_ID[k.id].name);
-              return (
-                <g key={k.id} className={"ft-incard-node" + (selId === k.id ? " is-active" : "")} onClick={() => setSelId(k.id)}>
-                  <circle className="dot" cx={k.x} cy={k.y} r={LEAF_R} />
-                  <text className="lbl" x={k.x} y={k.y} dominantBaseline="central" style={{ fontSize: labelFont(t, LEAF_R) }}>{t}</text>
-                </g>
-              );
-            })}
-          </svg>
-        </div>
-
-        <div className="ft-overlay-body">
-          <div className="label-slot ft-overlay-eyebrow">
-            <LL.Eyebrow tone="accent">
-              {sel.tier === "primary" ? "Primary skill" : "Connected skill"}
-              {selId !== rootId ? " · via " + root.name : ""}
-            </LL.Eyebrow>
-          </div>
-          <div className="ft-overlay-title serif">{sel.name}</div>
-          <p className="ft-overlay-lede">{sel.lede}</p>
-
-          {selConnects.length > 0 ? (
-            <>
-              <div className="ft-overlay-sub">Feeds into</div>
-              <div className="ft-connect-list">
-                {selConnects.map((c) => (
-                  <button key={c} className="ft-connect-row" onClick={() => setSelId(c)}>
-                    <span className="arw">→</span>
-                    <span className="ft-connect-name serif">{FUND_BY_ID[c].name}</span>
-                  </button>
-                ))}
-              </div>
-            </>
-          ) : (
-            <div className="ft-connect-list">
-              <div className="ft-overlay-sub" style={{ marginTop: "auto" }}>
-                A skill others lean on. Click the centre to step back out.
-              </div>
-            </div>
-          )}
-        </div>
+      <div className="ft-incard-viz">
+        <svg className="ft-incard-svg" viewBox="10 10 380 380">
+          {kids.map((k) => (
+            <line key={"e" + k.id} className={"ft-incard-edge" + (selId === k.id || selId === rootId ? " is-active" : "")} x1={cx} y1={cy} x2={k.x} y2={k.y} />
+          ))}
+          <InCardNode x={cx} y={cy} r={CENTER_R} name={root.name} center active={selId === rootId} onSelect={() => setSelId(rootId)} />
+          {kids.map((k) => (
+            <InCardNode key={k.id} x={k.x} y={k.y} r={LEAF_R} name={FUND_BY_ID[k.id].name} active={selId === k.id} onSelect={() => setSelId(k.id)} />
+          ))}
+        </svg>
       </div>
-    </div>
+
+      {selConnects.length > 0 ? (
+        <>
+          <div className="label-slot ft-connect-label"><LL.Eyebrow>Feeds into</LL.Eyebrow></div>
+          <div className="ft-connect-list">
+            {selConnects.map((c) => (
+              <button key={c} className="ft-connect-row" onClick={() => setSelId(c)}>
+                <span className="arw">→</span>
+                <span className="ft-connect-name serif">{FUND_BY_ID[c].name}</span>
+              </button>
+            ))}
+          </div>
+        </>
+      ) : (
+        <p className="ft-incard-note">
+          A skill others lean on. Click the centre to step back out.
+        </p>
+      )}
+    </LL.Dialog>
   );
 }
 
@@ -212,4 +203,4 @@ function labelFont(text, r) {
   return Math.round(Math.max(12, Math.min(15, fs)) * 10) / 10;
 }
 
-Object.assign(window, { FundIntro, PrimaryCards, InCardOverlay });
+Object.assign(window, { FundIntro, PrimaryCards, InCardDialog });
