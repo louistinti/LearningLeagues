@@ -77,22 +77,22 @@ const ROLE_DATA = {
       {
         title: "Pathing & clear",
         desc: <>Follow an efficient <Gloss term="pathing">route</Gloss> through your camps, kite each one so you keep your HP, and reach level 3 ready to make a play. A messy clear delays everything else.</>,
-        link: "/macro/jungle-pathing",
+        link: { id: "tempo", label: "Tempo" },
       },
       {
         title: "Gank timing",
         desc: <>Read the lane before you commit: an overextended enemy, no ward, your CC up. Knowing <em>when</em> to <Gloss term="gank">gank</Gloss> matters more than how. A perfect gank at the wrong time still fails.</>,
-        link: "/macro/ganking",
+        link: { id: "roaming", label: "Roaming" },
       },
       {
         title: "Objective control",
         desc: <>Manage your <Gloss term="Smite">Smite</Gloss> and your vision around every <Gloss term="objective">objective</Gloss>. Be there before it spawns, and never start an epic monster without a Smite charge ready.</>,
-        link: "/macro/objectives",
+        link: { id: "vision", label: "Vision" },
       },
       {
         title: "Tracking the enemy jungler",
         desc: "Note where the enemy jungler starts, then predict their next camps. The jungler who always knows where the other one is rarely gets counter-ganked or invaded.",
-        link: "/macro/tracking",
+        link: { id: "jungle-tracking", label: "Jungle Tracking" },
       },
     ],
   },

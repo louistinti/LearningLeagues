@@ -79,22 +79,22 @@ const ROLE_DATA = {
       {
         title: "Kiting",
         desc: <>Cancel the auto-attack backswing: auto, then move, then auto. Use <Gloss term="attack-move">attack-move</Gloss> (A + click) so you never stand still and never mis-click the ground in a fight.</>,
-        link: "/macro/kiting",
+        link: { id: "mechanics", label: "Mechanics" },
       },
       {
         title: "CS under pressure",
         desc: <>Last-hit while a trade is happening, not just in an empty lane. Target 80+ <Gloss term="CS">CS</Gloss> at 10 minutes. Learn the turret last-hit rhythm so you don't bleed farm when you're shoved in.</>,
-        link: "/macro/farming",
+        link: { id: "farming", label: "Farming" },
       },
       {
         title: "Wave management",
         desc: <>Decide the wave state before you touch a minion: crash before you back, <Gloss term="freeze">freeze</Gloss> when behind, slow-push to set up a drake or a roam.</>,
-        link: "/macro/wave-management",
+        link: { id: "wave-control", label: "Wave Control" },
       },
       {
         title: "Positioning",
         desc: "Know the range of every dash, CC and burst on the enemy team. Stand where you can deal damage with a retreat path always open.",
-        link: "/macro/teamfight",
+        link: { id: "teamfighting", label: "Teamfighting" },
       },
     ],
   },

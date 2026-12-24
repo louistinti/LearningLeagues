@@ -813,6 +813,9 @@ h1, h2, h3 { font-family: 'EB Garamond', 'Iowan Old Style', Georgia, serif; font
 .exercises { display: grid; grid-template-columns: 1fr 1fr; gap: calc(var(--s) * 3); margin-top: calc(var(--s) * 3); }
 @media (max-width: 900px) { .exercises { grid-template-columns: 1fr; } }
 
+/* Link to the role guide, under the drills of Training.html. */
+.index-more { margin-top: calc(var(--s) * 3); }
+
 /* ── Footer ─────────────────────────────────────────────────────────────── */
 .footer {
   margin-top: calc(var(--section-y) * 0.6);
@@ -830,7 +833,7 @@ h1, h2, h3 { font-family: 'EB Garamond', 'Iowan Old Style', Georgia, serif; font
 @media (max-width: 900px) { .footer-top { grid-template-columns: 1fr; } }
 .footer-brand { font-family: 'EB Garamond', serif; font-size: 28px; }
 .footer-brand .baseline { display: block; font-family: 'Inter', sans-serif; font-size: 12px; color: var(--fg-mute); margin-top: 6px; letter-spacing: 0.02em; }
-.footer-cols { display: grid; grid-template-columns: repeat(3, 1fr); gap: calc(var(--s) * 3); }
+.footer-cols { display: grid; grid-template-columns: repeat(2, 1fr); gap: calc(var(--s) * 3); }
 @media (max-width: 640px) { .footer-cols { grid-template-columns: 1fr 1fr; } }
 .footer-col h5 {
   font-family: 'JetBrains Mono', monospace;
@@ -1211,6 +1214,8 @@ h1, h2, h3 { font-family: 'EB Garamond', 'Iowan Old Style', Georgia, serif; font
   align-items: baseline;
 }
 .res-row-num { font-size: 11px; color: var(--accent); letter-spacing: 0.06em; }
+a.res-row-name { text-decoration: underline transparent; text-underline-offset: 4px; }
+a.res-row-name:hover { text-decoration-color: currentColor; }
 .res-row-name { font-size: 22px; letter-spacing: 0.02em; color: var(--fg-dim); transition: color .2s; }
 .res-row:hover .res-row-name { color: var(--fg); }
 .res-row-line { height: 1px; background: var(--rule); align-self: center; }

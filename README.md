@@ -8,10 +8,12 @@ A static site to teach **League of Legends** properly: from MOBA-savvy beginner 
 ## What's here
 
 - `index.html`: landing page (hero, fundamentals, 5-roles grid, training, resources)
-- `Support.html`: first complete role guide (phases, map, archetypes, errors, champions, build, matchups, checklist, practice)
+- `Top.html`, `Jungle.html`, `Mid.html`, `ADC.html`, `Support.html`: the five role guides (phases, map, archetypes, errors, champions, build, matchups, checklist, practice), content in `role-<role>.jsx`
+- `Champions.html`, `Training.html`: the champions and the drills of the five guides on one page, read from the same files by `role-index.jsx`
+- `Glossary.html`: every term defined in the guides
 - `Fundamentals.html`: base-layer guide (map, items, runes, vision, wave management, neutral objectives)
 - `Quiz.html`: role-orientation quiz (intro → 8 questions → all 5 roles ranked), backed by `quiz-data.jsx` + `quiz-app.jsx` + `quiz.css`
-- `landing.jsx`, `app.jsx`, `components.jsx`, `fundamentals.jsx`, `sections-*.jsx`: React components transpiled in-browser via Babel
+- `landing.jsx`, `app.jsx`, `components.jsx`, `fundamentals-*.jsx`, `role-sections.jsx`: React components transpiled in-browser via Babel
 - `styles.css`: Hextech design system: single `:root` palette, tokens swap via `[data-density]` and `[data-accent]` on `<html>`
 - `DesignSystem.html` + `design-system.{css,jsx}`, `ds-foundations.jsx`, `ds-components.jsx`, `ds-patterns.jsx`: visual reference page for the design system (foundations, components, patterns). Not linked from the live site; open the URL directly.
 - `assets/sr-map-clean.png`: Summoner's Rift map used by Section 02

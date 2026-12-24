@@ -77,22 +77,22 @@ const ROLE_DATA = {
     {
       title: "Vision placement",
       desc: "Learn the 8 key ward placements. Faelight bonus: a ward placed on a ring of glowing mushrooms becomes a super-ward (+25% range, 45s bonus vision zone). Swap your trinket to Oracle Lens the moment your support quest completes. That's when real vision denial starts.",
-      link: "/macro/vision",
+      link: { id: "vision", label: "Vision" },
     },
     {
       title: "Lane reading",
       desc: <>Know when to push for level-2 prio, when to <Gloss term="freeze">freeze</Gloss> to starve the enemy ADC, when to trade based on cooldowns.</>,
-      link: "/macro/wave-management",
+      link: { id: "wave-control", label: "Wave Control" },
     },
     {
       title: "Roam timing",
       desc: "Only roam if you'll get a reward (kill, plate, vision setup). Trigger conditions: wave pushing under tower + ADC safe + a target downstream (mid weak, jungler bot side, drake spawning). With CC-heavy champs (Leona, Blitz), roams convert more reliably than with enchanters.",
-      link: "/macro/rotations-and-tempo",
+      link: { id: "roaming", label: "Roaming" },
     },
     {
       title: "Teamfight positioning",
       desc: "Engage = go in first, enchanter = stay behind the ADC, peel = place yourself between your carry and the threat.",
-      link: "/macro/teamfight",
+      link: { id: "teamfighting", label: "Teamfighting" },
     },
   ],
   },

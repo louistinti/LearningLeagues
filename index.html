@@ -25,6 +25,7 @@
 <script type="text/babel">
 
 function LandingApp() {
+  useHashTarget();
   return (
     <>
       <LandingNav />
@@ -50,7 +51,7 @@ function LandingApp() {
         title={<>Train your <em>skills.</em></>}
         lede="Last hits, vision, mechanics. Short drills that turn theory into reflexes. Measurable progress, no grinding meta builds."
         ctaLabel="Let's go"
-        ctaHref="/training"
+        ctaHref="Training.html"
         variant="reverse"
       >
         <TrainingVisual />
@@ -61,8 +62,6 @@ function LandingApp() {
         eyebrow="GOING FURTHER"
         title={<>Tools we <em>step aside</em> for.</>}
         lede="Lolalytics, U.GG, OP.GG, DPM.LOL. For live builds and patch-by-patch stats, we step aside for the tools that already do it best."
-        ctaLabel="See our recommendations"
-        ctaHref="/resources"
         variant="default"
       >
         <ResourcesVisual />

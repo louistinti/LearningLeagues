@@ -77,22 +77,22 @@ const ROLE_DATA = {
       {
         title: "Wave management",
         desc: <>Decide the wave state before you touch a minion: <Gloss term="crash">crash</Gloss> before you recall, <Gloss term="freeze">freeze</Gloss> when you're behind, <Gloss term="slow push">slow-push</Gloss> to set up an objective or a dive.</>,
-        link: "/macro/wave-management",
+        link: { id: "wave-control", label: "Wave Control" },
       },
       {
         title: "Trading",
         desc: <>Step up when the enemy's key spell is on cooldown, deal your damage, then disengage before they can answer. <Gloss term="trade">Trade</Gloss> swings, not coin-flips.</>,
-        link: "/macro/trading",
+        link: { id: "trading", label: "Trading" },
       },
       {
         title: "Teleport usage",
         desc: <>Your one map-wide lever. <Gloss term="TP">TP</Gloss> to flip a fight, save a tower, or punish a play across the map. Don't burn it to refill a wave you lost.</>,
-        link: "/macro/teleport",
+        link: { id: "summoner-spells", label: "Summoner Spells" },
       },
       {
         title: "Side-lane management",
         desc: <>Late game, push a side lane to threaten towers and pull enemies to you, then back off with vision before you get collapsed on. This is how Top carries from behind.</>,
-        link: "/macro/split-push",
+        link: { id: "sidelaning", label: "Sidelaning" },
       },
     ],
   },

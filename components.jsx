@@ -160,8 +160,8 @@ function Nav({ activeKey = "roles" }) {
   const mobileLinks = [
     { key: "foundations", label: "Foundations", href: "Fundamentals.html" },
     { roles: true },
-    { key: "champions", label: "Champions", href: "#" },
-    { key: "macro", label: "Macro", href: "#" },
+    { key: "champions", label: "Champions", href: "Champions.html" },
+    { key: "training", label: "Training", href: "Training.html" },
     { key: "glossary", label: "Glossary", href: "Glossary.html" },
     { key: "quiz", label: "Role quiz", href: "Quiz.html" },
   ];
@@ -175,8 +175,8 @@ function Nav({ activeKey = "roles" }) {
         <nav className="nav-links" aria-label="Primary">
           <a {...linkProps("foundations")} href="Fundamentals.html">Foundations</a>
           <RolesMenu />
-          <a {...linkProps("champions")} href="#">Champions</a>
-          <a {...linkProps("macro")} href="#">Macro</a>
+          <a {...linkProps("champions")} href="Champions.html">Champions</a>
+          <a {...linkProps("training")} href="Training.html">Training</a>
           <a {...linkProps("glossary")} href="Glossary.html">Glossary</a>
         </nav>
         <div className="nav-right">
@@ -317,23 +317,15 @@ function Footer() {
             <div className="footer-col">
               <h5>Navigation</h5>
               <a href="Fundamentals.html">Foundations</a>
-              <a href="#">Roles</a>
-              <a href="#">Champions</a>
-              <a href="#">Macro</a>
-              <a href="Glossary.html">Glossary</a>
+              <a href="index.html#s-roles">Roles</a>
+              <a href="Champions.html">Champions</a>
+              <a href="Training.html">Training</a>
             </div>
             <div className="footer-col">
               <h5>Resources</h5>
-              <a href="#">Glossary</a>
-              <a href="#">Objective timings</a>
+              <a href="Glossary.html">Glossary</a>
               <a href="Quiz.html">Role quiz</a>
-              <a href="#">Patch changelog</a>
-            </div>
-            <div className="footer-col">
-              <h5>Elsewhere</h5>
-              <a href="#">YouTube</a>
-              <a href="#">Discord</a>
-              <a href="#">X / Twitter</a>
+              <a href="https://www.leagueoflegends.com/en-us/news/tags/patch-notes/" target="_blank" rel="noopener">Official patch notes</a>
             </div>
           </div>
         </div>
@@ -383,4 +375,13 @@ function TocSidebar({ items = [] }) {
   );
 }
 
-Object.assign(window, { LogoMark, Nav, PageBreadcrumb, Hero, Footer, RolesMenu, LangMenu, TocSidebar, Gloss, ErrorBoundary, LL_TIERS, LL_GLOSSARY, DDRAGON_VER, LL_PATCH });
+// React draws the sections after the browser looked for the address's #section:
+// a page whose sections are linked from elsewhere scrolls to it once mounted.
+function useHashTarget() {
+  React.useEffect(() => {
+    const target = document.getElementById(window.location.hash.slice(1));
+    if (target) target.scrollIntoView();
+  }, []);
+}
+
+Object.assign(window, { useHashTarget, LogoMark, Nav, PageBreadcrumb, Hero, Footer, RolesMenu, LangMenu, TocSidebar, Gloss, ErrorBoundary, LL_TIERS, LL_GLOSSARY, DDRAGON_VER, LL_PATCH });
