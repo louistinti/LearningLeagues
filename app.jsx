@@ -46,12 +46,29 @@ function sectionProps(key, data) {
   }
 }
 
+// A section can also be addressed by its data key: Top.html#build. Its id is its
+// number (s08), which changes from one role to the next.
+function useSectionHash(rendered) {
+  React.useEffect(() => {
+    const go = () => {
+      const i = rendered.findIndex(([key]) => "#" + key === window.location.hash);
+      if (i < 0) return;
+      const section = document.getElementById("s" + String(i + 1).padStart(2, "0"));
+      if (section) section.scrollIntoView();
+    };
+    go();
+    window.addEventListener("hashchange", go);
+    return () => window.removeEventListener("hashchange", go);
+  }, []);
+}
+
 function App() {
   const data = window.ROLE_DATA;
+  const rendered = data ? SECTION_ORDER.filter(([key]) => hasData(data[key])) : [];
+  useSectionHash(rendered);
   if (!data) {
     return <p style={{ padding: "120px 24px", textAlign: "center" }}>No ROLE_DATA found. Ensure the role data file (role-&lt;role&gt;.jsx) loads before app.jsx.</p>;
   }
-  const rendered = SECTION_ORDER.filter(([key]) => hasData(data[key]));
   // A role may override a section's TOC label via data[key].tocLabel; otherwise
   // the generic SECTION_ORDER label is used.
   const tocItems = rendered.map(([key, , label], i) => ({
@@ -63,7 +80,7 @@ function App() {
     <>
       <Nav activeKey={data.meta.activeKey} />
       <TocSidebar items={tocItems} />
-      <PageBreadcrumb items={[{ label: "Roles" }, { label: data.meta.breadcrumb }]} />
+      <PageBreadcrumb items={[{ label: "Roles", href: "index.html#s-roles" }, { label: data.meta.breadcrumb }]} />
       <Hero
         eyebrow={data.meta.eyebrow}
         title={data.meta.title}

@@ -112,6 +112,19 @@ function MasterTree() {
     return () => document.removeEventListener("keydown", onKey);
   }, []);
 
+  // Fundamentals.html#wave-control opens that skill: the role guides link here.
+  React.useEffect(() => {
+    const open = () => {
+      const id = window.location.hash.slice(1);
+      if (!FUND_BY_ID[id]) return;
+      setFocusId(id); setDrawerId(id);
+      document.getElementById("s-master").scrollIntoView();
+    };
+    open();
+    window.addEventListener("hashchange", open);
+    return () => window.removeEventListener("hashchange", open);
+  }, []);
+
   const clear = () => { setFocusId(null); setDrawerId(null); };
   const select = (id) => {
     if (focusId === id) { clear(); return; }

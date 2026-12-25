@@ -86,12 +86,14 @@ function Showcase({ id, eyebrow, title, lede, ctaLabel, ctaHref, variant, childr
             <p className="showcase-lede">{lede}</p>
             {/* .showcase-cta is product layout (align-self): it lives on a
                 wrapper, never on the library component's own element. */}
-            <div className="showcase-cta">
-              <LL.Button href={ctaHref}>
-                <span>{ctaLabel}</span>
-                <LL.Icon name="arrow-right" />
-              </LL.Button>
-            </div>
+            {ctaHref && (
+              <div className="showcase-cta">
+                <LL.Button href={ctaHref}>
+                  <span>{ctaLabel}</span>
+                  <LL.Icon name="arrow-right" />
+                </LL.Button>
+              </div>
+            )}
           </div>
           <div className="showcase-visual">{children}</div>
         </div>
@@ -207,15 +209,20 @@ function TrainingVisual() {
 
 // ── Visual: Resources (wordmarks) ───────────────────────────────────────
 function ResourcesVisual() {
-  const tools = ["LOLALYTICS", "U.GG", "OP.GG", "DPM.LOL"];
+  const tools = [
+    { name: "LOLALYTICS", href: "https://lolalytics.com" },
+    { name: "U.GG", href: "https://u.gg" },
+    { name: "OP.GG", href: "https://op.gg" },
+    { name: "DPM.LOL", href: "https://dpm.lol" },
+  ];
   return (
     <div className="res-vignette">
       <div className="res-head mono">EXTERNAL · 4 TOOLS</div>
       <ul className="res-list">
         {tools.map((t, i) => (
-          <li key={t} className="res-row">
+          <li key={t.name} className="res-row">
             <span className="res-row-num mono">{String(i + 1).padStart(2, "0")}</span>
-            <span className="res-row-name serif">{t}</span>
+            <a className="res-row-name serif" href={t.href} target="_blank" rel="noopener">{t.name}</a>
             <span className="res-row-line"></span>
             <LL.Eyebrow>
               {i === 0 ? "STATS · BUILDS" : i === 1 ? "MATCHUPS" : i === 2 ? "PROFILES" : "PRO REPLAYS"}
@@ -235,7 +242,7 @@ function LandingNav() {
   const mobileLinks = [
     { label: "Fundamentals", href: "#s-fundamentals" },
     { roles: true },
-    { label: "Champions", href: "#" },
+    { label: "Champions", href: "Champions.html" },
     { label: "Training", href: "#s-training" },
     { label: "Resources", href: "#s-resources" },
     { label: "Glossary", href: "Glossary.html" },
@@ -251,7 +258,7 @@ function LandingNav() {
         <nav className="nav-links" aria-label="Primary">
           <a className="nav-link" href="#s-fundamentals">Fundamentals</a>
           <RolesMenu />
-          <a className="nav-link" href="#">Champions</a>
+          <a className="nav-link" href="Champions.html">Champions</a>
           <a className="nav-link" href="#s-training">Training</a>
           <a className="nav-link" href="#s-resources">Resources</a>
           <a className="nav-link" href="Glossary.html">Glossary</a>

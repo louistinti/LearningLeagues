@@ -78,22 +78,22 @@ const ROLE_DATA = {
       {
         title: "Wave management for roams",
         desc: <><Gloss term="shove">Shove</Gloss> the wave to create a roam timer, <Gloss term="freeze">freeze</Gloss> when you want to deny the enemy and stay safe. Every wave decision is about whether you can leave.</>,
-        link: "/macro/wave-management",
+        link: { id: "wave-control", label: "Wave Control" },
       },
       {
         title: "Roaming",
         desc: <>Leave lane only with <Gloss term="lane priority">priority</Gloss> and a target in mind, and arrive when your presence changes the play. A <Gloss term="roam">roam</Gloss> with no reward is just lost CS.</>,
-        link: "/macro/roaming",
+        link: { id: "roaming", label: "Roaming" },
       },
       {
         title: "Landing skillshots",
         desc: <>Your damage is your aim. Practise last-hitting and poking with abilities, not just autos, so your <Gloss term="skillshot">skillshots</Gloss> land when a fight breaks out.</>,
-        link: "/macro/skillshots",
+        link: { id: "mechanics", label: "Mechanics" },
       },
       {
         title: "Map awareness",
         desc: "Track both junglers, keep a river ward up, and read the minimap before every step forward. Mid sees the most of the map, so it should die to the fewest surprises.",
-        link: "/macro/vision",
+        link: { id: "map-awareness", label: "Map Awareness" },
       },
     ],
   },

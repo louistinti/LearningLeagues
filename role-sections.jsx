@@ -51,7 +51,7 @@ function SectionSkills({ num, id, title, lede, skills }) {
             corners="pair"
             eyebrow={`${String(i + 1).padStart(2, "0")} / ${String(skills.length).padStart(2, "0")}`}
             title={s.title}
-            footer={<LL.ArrowLink href="#">{s.link}</LL.ArrowLink>}
+            footer={<LL.ArrowLink href={`Fundamentals.html#${s.link.id}`}>{s.link.label}</LL.ArrowLink>}
           >
             {s.desc}
           </LL.Card>
@@ -291,7 +291,9 @@ function SectionErrors({ num, id, title, lede, errors }) {
   );
 }
 
-function SectionChampions({ num, id, title, lede, champions }) {
+// buildHref: where a card's link goes. On a role guide it is the build section of
+// the same page; Champions.html passes the guide's address.
+function SectionChampions({ num, id, title, lede, champions, buildHref = "#build" }) {
   return (
     <section className="section shell" id={id}>
       <div className="section-head-slot">
@@ -305,7 +307,7 @@ function SectionChampions({ num, id, title, lede, champions }) {
             eyebrow={c.tag}
             meta={`Diff · ${c.diff}`}
             title={c.display || c.name}
-            footer={<LL.ArrowLink href="#">Full profile</LL.ArrowLink>}
+            footer={<LL.ArrowLink href={buildHref}>Runes and build</LL.ArrowLink>}
           >
             {c.desc}
           </LL.Card>
@@ -471,19 +473,25 @@ function SectionPractice({ num, id, title, lede, videos = [], drills = [] }) {
           );
         })}
       </div>
-      <div className="exercises">
-        {drills.map((d, i) => (
-          <LL.Card key={i} rail eyebrow={d.tag} title={d.title} headingLevel={4}>
-            {d.body}
-          </LL.Card>
-        ))}
-      </div>
+      <Drills drills={drills} />
     </section>
+  );
+}
+
+function Drills({ drills }) {
+  return (
+    <div className="exercises">
+      {drills.map((d, i) => (
+        <LL.Card key={i} rail eyebrow={d.tag} title={d.title} headingLevel={4}>
+          {d.body}
+        </LL.Card>
+      ))}
+    </div>
   );
 }
 
 Object.assign(window, {
   ChampionPortrait, SectionPhases, SectionMap, SectionSkills, SectionTriangle,
   SectionCallouts, SectionErrors, SectionChampions, SectionBuild, SectionMatchups,
-  SectionChecklist, SectionPractice,
+  SectionChecklist, SectionPractice, Drills,
 });
